@@ -18,6 +18,7 @@ use windows::Win32::{
             TH32CS_SNAPPROCESS,
         },
         RemoteDesktop::ProcessIdToSessionId,
+        Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject},
     },
     UI::WindowsAndMessaging::{GetSystemMetrics, SM_SHUTTINGDOWN},
 };
@@ -101,6 +102,64 @@ pub fn verify_update_signature(public_key: &[u8], digest: &[u8; 32], signature: 
     drop(key);
     drop(algorithm);
     ok(status)
+}
+
+/// ¿Es el ejecutable del instalador de TECNO NAV (`TecnoNav-X.Y.Z-instalador.exe`)?
+fn is_installer_name(name: &str) -> bool {
+    let name = name.to_lowercase();
+    name.starts_with("tecnonav-") && name.ends_with("-instalador.exe")
+}
+
+/// Si un instalador de TECNO NAV está corriendo en esta sesión, espera a que termine (como
+/// mucho `timeout` en total), para no abrir la versión vieja a medio reemplazar. Una espera del
+/// sistema sobre el proceso, sin sondeo. Devuelve si esperó a alguno.
+pub fn wait_for_installer(timeout: std::time::Duration) -> bool {
+    let deadline = std::time::Instant::now() + timeout;
+    let Some(own_session) = session_of(std::process::id()) else {
+        return false;
+    };
+    let mut pids = Vec::new();
+    // SAFETY: instantánea de los procesos del sistema; el manejador se cierra al final.
+    let Ok(snapshot) = (unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) }) else {
+        return false;
+    };
+    let mut entry = PROCESSENTRY32W {
+        dwSize: u32::try_from(size_of::<PROCESSENTRY32W>()).unwrap_or(0),
+        ..Default::default()
+    };
+    // SAFETY: `snapshot` es válido y `entry` lleva su tamaño en `dwSize`, como piden.
+    let mut more = unsafe { Process32FirstW(snapshot, &raw mut entry) }.is_ok();
+    while more {
+        let len = entry
+            .szExeFile
+            .iter()
+            .position(|&c| c == 0)
+            .unwrap_or(entry.szExeFile.len());
+        if is_installer_name(&String::from_utf16_lossy(&entry.szExeFile[..len]))
+            && session_of(entry.th32ProcessID) == Some(own_session)
+        {
+            pids.push(entry.th32ProcessID);
+        }
+        // SAFETY: lo mismo que `Process32FirstW`.
+        more = unsafe { Process32NextW(snapshot, &raw mut entry) }.is_ok();
+    }
+    // SAFETY: `snapshot` lo abrió `CreateToolhelp32Snapshot` y no se usa después.
+    let _ = unsafe { CloseHandle(snapshot) };
+    let mut waited = false;
+    for pid in pids {
+        // SAFETY: solo se pide permiso de espera sobre el proceso.
+        let Ok(handle) = (unsafe { OpenProcess(PROCESS_SYNCHRONIZE, false, pid) }) else {
+            continue;
+        };
+        let left = deadline.saturating_duration_since(std::time::Instant::now());
+        let millis = u32::try_from(left.as_millis()).unwrap_or(u32::MAX);
+        // SAFETY: `handle` lo abrió `OpenProcess` y sigue abierto durante la espera.
+        let _ = unsafe { WaitForSingleObject(handle, millis) };
+        // SAFETY: manejador propio que no se usa después.
+        let _ = unsafe { CloseHandle(handle) };
+        waited = true;
+    }
+    waited
 }
 
 /// Sesión de Windows de un proceso; `None` si no se pudo saber.
@@ -244,6 +303,15 @@ mod tests {
         assert!(!verify_update_signature(&[0u8; 72], &digest, &[0u8; 64]));
         assert!(!verify_update_signature(&[0u8; 10], &digest, &[0u8; 64]));
         assert!(!verify_update_signature(&[0u8; 72], &digest, &[0u8; 63]));
+    }
+
+    #[test]
+    fn only_the_tecnonav_installer_name_matches() {
+        assert!(is_installer_name("TecnoNav-1.16.1-instalador.exe"));
+        assert!(is_installer_name("tecnonav-9.9.9-INSTALADOR.EXE"));
+        assert!(!is_installer_name("tecnonav.exe"));
+        assert!(!is_installer_name("unins000.exe"));
+        assert!(!is_installer_name("Otro-1.0-instalador.exe"));
     }
 
     #[test]

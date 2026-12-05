@@ -401,6 +401,16 @@ fn remove_leftovers(dir: &Path) {
     }
 }
 
+/// ¿Hay un instalador bajado en la carpeta? Lectura de la carpeta, sin abrir archivos.
+pub fn has_installer(dir: &Path) -> bool {
+    fs::read_dir(dir).is_ok_and(|entries| {
+        entries.flatten().any(|entry| {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            name.starts_with("TecnoNav-") && name.ends_with("-instalador.exe")
+        })
+    })
+}
+
 /// Descarta lo pendiente: borra el instalador y el anuncio guardados.
 fn discard_pending(dir: &Path) {
     remove_leftovers(dir);
@@ -540,9 +550,14 @@ pub fn start_check(dir: PathBuf, now_ms: u64, report: impl Fn(UpdateEvent) + Sen
     }
 }
 
-/// Al cerrar: si hay un instalador listo, con su anuncio firmado comprobado otra vez, y no
-/// queda otra ventana de TECNO NAV abierta, lo corre en silencio. Devuelve si lo arrancó.
-pub fn apply_if_ready(dir: &Path) -> bool {
+/// Pide al instalador que vuelva a abrir TECNO NAV al terminar (`[Run]` de
+/// `instalador\tecnonav.iss`): se usa cuando la versión nueva se instala al abrir.
+pub const RELAUNCH_ARG: &str = "/RELANZAR=1";
+
+/// Al cerrar (o al abrir, con `relaunch`): si hay un instalador listo, con su anuncio firmado
+/// comprobado otra vez, y no queda otra ventana de TECNO NAV abierta, lo corre en silencio.
+/// Devuelve si lo arrancó.
+pub fn apply_if_ready(dir: &Path, relaunch: bool) -> bool {
     use std::os::windows::fs::OpenOptionsExt;
 
     if !installed_copy() {
@@ -557,8 +572,8 @@ pub fn apply_if_ready(dir: &Path) -> bool {
         discard_pending(dir);
         return false;
     };
+    // Ya instalada (o más vieja): la consulta la limpia y avisa «se actualizó».
     if version <= current {
-        discard_pending(dir);
         return false;
     }
     let Some(offer) = saved_offer(dir, current)
@@ -610,12 +625,18 @@ pub fn apply_if_ready(dir: &Path) -> bool {
     }
     if testing() {
         log::info!(
-            "actualización (prueba): se instalaría la versión {version} con {INSTALLER_ARGS:?}"
+            "actualización (prueba): se instalaría la versión {version} con {INSTALLER_ARGS:?}{}",
+            if relaunch {
+                " y se volvería a abrir"
+            } else {
+                ""
+            }
         );
         return true;
     }
     let started = std::process::Command::new(&path)
         .args(INSTALLER_ARGS)
+        .args(relaunch.then_some(RELAUNCH_ARG))
         .spawn();
     // El archivo sigue abierto hasta que el instalador ya arrancó.
     drop(file);

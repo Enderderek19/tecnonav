@@ -1,4 +1,4 @@
-# Arma el instalador de TECNO NAV con Inno Setup 6. NO compila Rust: usa el release ya hecho.
+﻿# Arma el instalador de TECNO NAV con Inno Setup 6. NO compila Rust: usa el release ya hecho.
 #
 #   .\scripts\instalador.ps1                  corre empaquetar.ps1 y arma el instalador con esa carpeta
 #   .\scripts\instalador.ps1 -Origen <ruta>   usa una carpeta ya armada por empaquetar.ps1
@@ -39,14 +39,14 @@ $linea = Select-String -LiteralPath (Join-Path $raiz 'Cargo.toml') -Pattern '^ve
 if (-not $linea) { Stop-Instalador 'no se encontro la version en Cargo.toml.' }
 $version = $linea.Matches[0].Groups[1].Value
 
-# --- 3. Carpeta de origen (tecnonav.exe, LEEME.txt, LICENCIAS-TERCEROS.txt) --------------------
+# --- 3. Carpeta de origen (tecnonav.exe, LICENCIAS-TERCEROS.txt; el LEEME.txt queda solo en la portátil) --------------------
 if (-not $Origen) {
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'empaquetar.ps1') -Salida $Salida
     if ($LASTEXITCODE -ne 0) { Stop-Instalador 'empaquetar.ps1 fallo; el instalador no se arma.' }
     $Origen = Get-ChildItem -LiteralPath $Salida -Directory -Filter "TecnoNav-$version-*" |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
-foreach ($archivo in 'tecnonav.exe', 'LEEME.txt', 'LICENCIAS-TERCEROS.txt', 'tor\tor.exe', 'tor\lyrebird.exe', 'tor\puentes.txt') {
+foreach ($archivo in 'tecnonav.exe', 'LICENCIAS-TERCEROS.txt', 'tor\tor.exe', 'tor\lyrebird.exe', 'tor\puentes.txt') {
     if (-not (Test-Path -LiteralPath (Join-Path $Origen $archivo))) {
         Stop-Instalador "falta $archivo en $Origen"
     }

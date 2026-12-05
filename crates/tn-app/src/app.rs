@@ -2591,7 +2591,7 @@ impl App {
             UpdateEvent::Ready(version) => (
                 "Hay una versión nueva de TECNO NAV".to_owned(),
                 format!(
-                    "No tiene que hacer nada. La versión {version} se instala sola la próxima vez que cierre TECNO NAV. Sus datos no se tocan."
+                    "No tiene que hacer nada. La versión {version} se instala sola al cerrar TECNO NAV o la próxima vez que lo abra. Sus datos no se tocan."
                 ),
             ),
             UpdateEvent::Installed(version) => (

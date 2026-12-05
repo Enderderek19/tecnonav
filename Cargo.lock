@@ -1469,7 +1469,7 @@ dependencies = [
 
 [[package]]
 name = "tn-app"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "log",
  "serde",
@@ -1491,7 +1491,7 @@ dependencies = [
 
 [[package]]
 name = "tn-import"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "log",
  "rusqlite",
@@ -1502,7 +1502,7 @@ dependencies = [
 
 [[package]]
 name = "tn-pages"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1512,7 +1512,7 @@ dependencies = [
 
 [[package]]
 name = "tn-profiles"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "argon2",
  "log",
@@ -1521,7 +1521,7 @@ dependencies = [
 
 [[package]]
 name = "tn-push"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -1537,7 +1537,7 @@ dependencies = [
 
 [[package]]
 name = "tn-shell"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "ferrav",
  "log",
@@ -1546,7 +1546,7 @@ dependencies = [
 
 [[package]]
 name = "tn-shield"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "adblock",
  "log",
@@ -1555,7 +1555,7 @@ dependencies = [
 
 [[package]]
 name = "tn-store"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "log",
  "rusqlite",
@@ -1563,11 +1563,11 @@ dependencies = [
 
 [[package]]
 name = "tn-tabs"
-version = "1.16.0"
+version = "1.16.1"
 
 [[package]]
 name = "tn-vault"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "aes",
  "argon2",
@@ -1582,7 +1582,7 @@ dependencies = [
 
 [[package]]
 name = "tn-webview"
-version = "1.16.0"
+version = "1.16.1"
 dependencies = [
  "log",
  "webview2-com",

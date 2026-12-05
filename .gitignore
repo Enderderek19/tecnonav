@@ -25,3 +25,6 @@
 .wrangler/
 .dev.vars
 docs/ux/capturas/
+
+# Temporales de la CLI de Supabase
+supabase/.temp/

@@ -2,7 +2,7 @@
 
 #![forbid(unsafe_code)]
 // Nunca se abre consola junto a la ventana, tampoco en la versión de desarrollo: lo que
-// haría falta ver queda en el registro (`logs	ecnonav.log` dentro de la carpeta de datos).
+// haría falta ver queda en el registro (`logs\tecnonav.log` dentro de la carpeta de datos).
 #![windows_subsystem = "windows"]
 
 mod address;
@@ -78,6 +78,11 @@ fn main() -> ExitCode {
         eprintln!("No se encontró la carpeta de datos locales de Windows (LOCALAPPDATA).");
         return ExitCode::FAILURE;
     };
+    // Si el instalador de una versión nueva está corriendo, se espera a que termine: abrir ahora
+    // abriría la versión vieja a medio reemplazar. Solo se mira si hay un instalador bajado.
+    if update::has_installer(&update::dir_in(root.path())) {
+        tn_shell::wait_for_installer(std::time::Duration::from_secs(120));
+    }
 
     // Las marcas de una ventana de contexto se separan; el resto son direcciones iniciales, que
     // pasan por las mismas reglas que la barra de direcciones.
@@ -168,6 +173,11 @@ fn main() -> ExitCode {
     }
     logging::install_panic_hook(logs_dir);
     log::info!("TECNO NAV {} inicia", env!("CARGO_PKG_VERSION"));
+    // Abrir TECNO NAV sin direcciones con una versión nueva lista: se instala ahora y se vuelve
+    // a abrir solo. Con direcciones (un enlace) no se hace esperar: se instala al cerrar.
+    if lock.is_some() && target.is_none() && urls.is_empty() && install_update_on_start(&root) {
+        return ExitCode::SUCCESS;
+    }
     if lock.is_some() {
         purge_private_leftovers(&root);
     }
@@ -790,9 +800,38 @@ fn run_private(
 /// programa) y corre el instalador en silencio (ver `update`).
 fn install_pending_update(root: &DataRoot, engines: Vec<u32>) {
     const ENGINE_EXIT: std::time::Duration = std::time::Duration::from_secs(10);
+    let Some(dir) = update_allowed(root) else {
+        return;
+    };
+    for pid in engines {
+        if !tn_shell::wait_engine_exit(pid, ENGINE_EXIT) {
+            log::warn!("actualización: el motor no terminó a tiempo; se instala la próxima vez");
+            return;
+        }
+    }
+    update::apply_if_ready(&dir, false);
+}
+
+/// Al abrir TECNO NAV: si quedó una versión lista sin instalar (Windows se apagó con el
+/// navegador abierto, o nunca se cerró del todo), se instala ahora y el instalador lo vuelve a
+/// abrir ya actualizado. Devuelve si arrancó el instalador (entonces esta ventana no se abre).
+fn install_update_on_start(root: &DataRoot) -> bool {
+    let Some(dir) = update_allowed(root) else {
+        return false;
+    };
+    let started = update::apply_if_ready(&dir, true);
+    if started {
+        log::info!("actualización: se instala al abrir y TECNO NAV se vuelve a abrir solo");
+    }
+    started
+}
+
+/// Carpeta de la actualización si hay algo pendiente y se puede instalar: la opción está
+/// encendida y Windows no se está apagando.
+fn update_allowed(root: &DataRoot) -> Option<std::path::PathBuf> {
     let dir = update::dir_in(root.path());
     if !dir.join("estado.json").is_file() {
-        return;
+        return None;
     }
     // La persona pudo apagar la opción después de que se bajó la versión: entonces no se
     // instala (queda guardada por si la vuelve a encender).
@@ -801,19 +840,13 @@ fn install_pending_update(root: &DataRoot, engines: Vec<u32>) {
         .is_some_and(|consent| consent.updates);
     if !enabled {
         log::info!("actualización: la opción está apagada; no se instala");
-        return;
+        return None;
     }
     if tn_shell::system_shutting_down() {
         log::info!("actualización: Windows se está apagando; se instala la próxima vez");
-        return;
+        return None;
     }
-    for pid in engines {
-        if !tn_shell::wait_engine_exit(pid, ENGINE_EXIT) {
-            log::warn!("actualización: el motor no terminó a tiempo; se instala la próxima vez");
-            return;
-        }
-    }
-    update::apply_if_ready(&dir);
+    Some(dir)
 }
 
 /// Carpetas de ventanas privadas que se cayeron: las borra un hilo de un solo uso (pueden pesar

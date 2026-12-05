@@ -60,6 +60,8 @@ OutputDir={#Salida}
 OutputBaseFilename=TecnoNav-{#AppVersion}-instalador
 CloseApplications=yes
 RestartApplications=no
+; Mientras corre, TECNO NAV espera a que termine antes de abrir (wait_for_installer en
+; crates\tn-shell\src\update_os.rs, que reconoce el nombre TecnoNav-X.Y.Z-instalador.exe).
 ShowLanguageDialog=no
 ; Registra TECNO NAV como navegador: avisa a Windows para que lo lea al terminar.
 ChangesAssociations=yes
@@ -80,12 +82,15 @@ Name: "escritorio"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{c
 
 [Files]
 Source: "{#Origen}\tecnonav.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#Origen}\LEEME.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme
 Source: "{#Origen}\LICENCIAS-TERCEROS.txt"; DestDir: "{app}"; Flags: ignoreversion
 ; Tor y lyrebird para la ventana privada con Tor (1.14.0), con sus licencias.
 Source: "{#Origen}\tor\*"; DestDir: "{app}\tor"; Flags: ignoreversion recursesubdirs
 ; Ícono de los avisos de Windows (avisos push, 1.15.0).
 Source: "{#Origen}\tecnonav-aviso.png"; DestDir: "{app}"; Flags: ignoreversion
+
+[InstallDelete]
+; El LEEME.txt ya no va con el instalador (1.16.1): se borra el de versiones anteriores.
+Type: files; Name: "{app}\LEEME.txt"
 
 [Icons]
 Name: "{autoprograms}\TECNO NAV"; Filename: "{app}\tecnonav.exe"; Comment: "Navegador de TECNOSOFTT"
@@ -131,6 +136,8 @@ Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueNa
 
 [Run]
 Filename: "{app}\tecnonav.exe"; Description: "{cm:AbrirAlTerminar}"; Flags: nowait postinstall skipifsilent
+; Actualización instalada al abrir TECNO NAV (/RELANZAR=1): se vuelve a abrir solo, ya actualizado.
+Filename: "{app}\tecnonav.exe"; Flags: nowait; Check: Relanzar
 
 [Code]
 const
@@ -145,6 +152,12 @@ var
 begin
   Result := RegQueryStringValue(Raiz, Clave, 'pv', Version)
     and (Version <> '') and (Version <> '0.0.0.0');
+end;
+
+// La actualización automática pide volver a abrir TECNO NAV al terminar (crates\tn-app\src\update.rs).
+function Relanzar(): Boolean;
+begin
+  Result := ExpandConstant('{param:RELANZAR|0}') = '1';
 end;
 
 function WebView2Instalado(): Boolean;
