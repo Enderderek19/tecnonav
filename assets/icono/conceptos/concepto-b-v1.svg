@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TECNO NAV concepto B: ventana escudo</title>
+  <path id="barra" fill="#111111" d="M40 76 V64 A28 28 0 0 1 68 36 H188 A28 28 0 0 1 216 64 V76 Z"/>
+  <path id="cuerpo" fill="#111111" d="M40 92 H216 V132 C216 180 180 210 128 228 C76 210 40 180 40 132 Z"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TECNO NAV concepto E: camino en S</title>
+  <path id="camino" fill="none" stroke="#111111" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" d="M56 204 H144 A38 38 0 0 0 144 128 H96 A38 38 0 0 1 96 52 H152"/>
+  <circle id="destino" fill="#8A8A8A" cx="200" cy="52" r="22"/>
+</svg>

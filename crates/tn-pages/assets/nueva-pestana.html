@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; form-action https://www.google.com; base-uri 'none'">
+<title>Nueva pestaña</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="new-tab">
+
+<header class="top rise">
+  <a class="brand" href="https://tecnosoftt.com" aria-label="TECNOSOFTT, ir al sitio">
+    <img class="solo-claro" src="simbolo-color.png" alt="" width="34" height="27">
+    <img class="solo-nocturno" src="simbolo-blanco.png" alt="" width="34" height="27">
+    <span>TECNO NAV</span>
+  </a>
+  <p class="nav-links"><a class="quiet-link" href="marcadores.html">Marcadores <kbd>Ctrl+Shift+O</kbd></a> <a class="quiet-link" href="historial.html">Historial <kbd>Ctrl+H</kbd></a> <a class="quiet-link" href="descargas.html">Descargas <kbd>Ctrl+J</kbd></a> <a class="quiet-link" href="ajustes.html">Ajustes <kbd>Ctrl+,</kbd></a> <a class="quiet-link" href="importar.html">Importar</a> <a class="quiet-link" href="ayuda.html">Ayuda <kbd>F1</kbd></a></p>
+  <p class="clock"><span id="fecha"></span><span id="hora"></span></p>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="saludo-titulo">
+    <h1 id="saludo-titulo" class="rise r1"><span id="saludo">Hola.</span> ¿Qué <em>busca</em> hoy?</h1>
+    <form class="search rise r2" action="https://www.google.com/search" method="get" role="search">
+      <label class="sr" for="q">Buscar en Google</label>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2L17 17"></path></svg>
+      <input id="q" name="q" type="search" placeholder="Buscar en Google" autocomplete="off" required>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="perfil-nota" class="profile-note rise r2" hidden></p>
+
+    <!-- «Para empezar»: solo después de la bienvenida (marca «empezar» o #empezar en la
+         dirección) y hasta que se use o se cierre. Sin script, no aparece. -->
+    <section class="start rise r2" id="para-empezar" aria-labelledby="empezar-titulo" hidden>
+      <div class="start-text">
+        <h2 id="empezar-titulo">Para empezar</h2>
+        <ul>
+          <li><a href="importar.html">Traer mis marcadores de Brave o Chrome</a></li>
+          <li><a href="ajustes.html#general">Usar TECNO NAV como mi navegador</a></li>
+          <li><a href="ayuda.html#atajos">Ver los atajos</a></li>
+        </ul>
+      </div>
+      <button id="empezar-cerrar" class="btn-mini" type="button" aria-label="Cerrar «Para empezar»">Cerrar</button>
+    </section>
+
+    <nav class="sites rise r3" id="sitios" aria-label="Sitios frecuentes" hidden>
+      <ul id="sitios-lista"></ul>
+    </nav>
+
+    <!-- Las cifras del escudo: ocultas hasta que el navegador responde, para no mostrar un
+         cero falso. Sin script, no aparecen. -->
+    <section class="stats rise r3" id="cifras" aria-label="Protección del escudo" hidden>
+      <p class="eyebrow">Escudo · desde que usa TECNO NAV</p>
+      <p class="stat-main"><span class="stat-num" id="bloqueos">0</span></p>
+      <p class="stat-cap" id="bloqueos-txt">anuncios y rastreadores bloqueados</p>
+      <dl class="stat-row" id="ahorro">
+        <div><dt>Datos ahorrados <span class="stat-tag">estimado</span></dt><dd class="stat-mid" id="ahorro-datos">0 MB</dd></div>
+        <div><dt>Tiempo ahorrado <span class="stat-tag">estimado</span></dt><dd class="stat-mid" id="ahorro-tiempo">0 s</dd></div>
+      </dl>
+      <p class="stat-side"><span class="stat-small" id="sesion">0</span> <span id="sesion-txt">en esta sesión</span> · <span class="stat-small" id="en-reposo">0</span> <span id="en-reposo-txt">pestañas dormidas</span></p>
+      <p class="stat-note" id="ahorro-nota">Datos y tiempo salen de un promedio por bloqueo medido en 15 sitios.</p>
+    </section>
+
+    <!-- Una sola idea discreta por pestaña: habla del problema y deja el producto como firma
+         pequeña al final. Rota entre todos en orden. Sin script, la primera. -->
+    <ul class="notes rise r3" aria-label="Ideas de TECNOSOFTT">
+      <li>De TECNOSOFTT · Una sala de espera se calma cuando cada quien sabe su turno. <a href="https://tecnosoftt.com/productos/turnero-inteligente">Turnero Inteligente</a></li>
+      <li hidden>De TECNOSOFTT · El carné de vacunas de su mascota también cabe en un QR. <a href="https://vetcitas.cloud">VetCitas</a></li>
+      <li hidden>De TECNOSOFTT · Un pedido por WhatsApp no debería perderse entre mensajes. <a href="https://tecnosoftt.com/productos">PIDA</a></li>
+      <li hidden>De TECNOSOFTT · Cada solicitud de soporte cuenta una historia, si alguien la registra. <a href="https://nvxt.online">NVXT</a></li>
+      <li hidden>De TECNOSOFTT · Los informes por aseguradora salen solos cuando el ingreso queda bien hecho. <a href="https://tecnosoftt.com/productos">SoatControl</a></li>
+      <li hidden>De TECNOSOFTT · Facturar y radicar a tiempo empieza por ver todo en un solo lugar. <a href="https://tecnosoftt.com/productos">Finances</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="rise r4">
+  <p class="keys"><span class="combo"><kbd>Ctrl</kbd> + <kbd>T</kbd></span> nueva pestaña · <span class="combo"><kbd>Ctrl</kbd> + <kbd>L</kbd></span> barra de direcciones · <span class="combo"><kbd>Ctrl</kbd> + <kbd>Tab</kbd></span> siguiente pestaña</p>
+  <p>Un desarrollo de <a class="quiet-link" href="https://tecnosoftt.com">TECNOSOFTT</a>, Baranoa, Atlántico</p>
+</footer>
+
+<script src="nueva-pestana.js"></script>
+</body>
+</html>
