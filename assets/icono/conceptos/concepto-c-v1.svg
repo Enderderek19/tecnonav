@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">TECNO NAV concepto C: anillo y punto</title>
-  <path id="anillo" fill="#111111" d="M234 128 A106 106 0 1 1 128 22 A18 18 0 0 1 128 58 A70 70 0 1 0 198 128 A18 18 0 0 1 234 128 Z"/>
-  <circle id="punto" fill="#111111" cx="190.2" cy="65.8" r="20"/>
-</svg>

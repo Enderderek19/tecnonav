@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">TECNO NAV, corte para 16 a 32 px</title>
-  <g id="orbita">
-    <path id="pestana" fill="#59C7CF" d="M32 44 V28 A12 12 0 0 1 44 16 H100 A12 12 0 0 1 112 28 V44 Z"/>
-    <path id="marco" fill="#59C7CF" d="M144 56 H64 A48 48 0 0 0 16 104 V192 A48 48 0 0 0 64 240 H192 A48 48 0 0 0 240 192 V136 A16 16 0 0 0 208 136 V192 A16 16 0 0 1 192 208 H64 A16 16 0 0 1 48 192 V104 A16 16 0 0 1 64 88 H144 A16 16 0 0 0 144 56 Z"/>
-    <circle id="satelite" fill="#59C7CF" cx="214.6" cy="81.4" r="22"/>
-  </g>
-  <path id="t" fill="#16365F" d="M72 104 H184 V144 H148 V200 H124 A16 16 0 0 1 108 184 V144 H72 Z"/>
-</svg>

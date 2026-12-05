@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">TECNO NAV concepto K: ventana en órbita</title>
-  <path id="orbita" fill="#8A8A8A" d="M238.1 98.5 A114 114 0 1 1 157.5 17.9 A10 10 0 0 1 152.3 37.2 A94 94 0 1 0 218.8 103.7 A10 10 0 0 1 238.1 98.5 Z"/>
-  <circle id="satelite" fill="#8A8A8A" cx="201.5" cy="54.5" r="14"/>
-  <path id="pestana-activa" fill="#8A8A8A" d="M70 86 V80 A8 8 0 0 1 78 72 H104 A8 8 0 0 1 112 80 V86 Z"/>
-  <path id="pestana" fill="#111111" d="M118 86 V84 A6 6 0 0 1 124 78 H144 A6 6 0 0 1 150 84 V86 Z"/>
-  <path id="ventana" fill="#111111" fill-rule="evenodd" d="M90 92 H166 A20 20 0 0 1 186 112 V168 A20 20 0 0 1 166 188 H90 A20 20 0 0 1 70 168 V112 A20 20 0 0 1 90 92 Z M98 110 H158 V128 H137 V172 H129 A8 8 0 0 1 121 164 V128 H98 Z"/>
-</svg>
