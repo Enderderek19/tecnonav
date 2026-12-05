@@ -639,6 +639,9 @@ pub struct App {
     user_fullscreen: bool,
     /// Hubo un cambio de sesión desde el último repaso de `drain`.
     session_dirty: bool,
+    /// Huella del último texto de sesión mandado a escribir: uno idéntico (volver a la misma
+    /// pestaña, la misma dirección) no se vuelve a escribir en disco.
+    session_written: Option<u64>,
     /// Espera del guardado de la sesión.
     save_debounce: SaveDebounce,
     /// Desde cuándo la ventana está minimizada. La pestaña activa cuenta como oculta desde
@@ -770,6 +773,12 @@ pub struct App {
     typed_nav: HashSet<TabId>,
     /// Última dirección anotada en el historial por cada pestaña, para ponerle el título.
     history_url: HashMap<TabId, String>,
+    /// Dirección del historial a la que ya se le guardó el título actual de la pestaña: un título
+    /// repetido (páginas que lo reescriben igual) no vuelve a escribir en la base.
+    titled: HashMap<TabId, String>,
+    /// Pestañas que muestran una página interna sin estado (nueva pestaña, ayuda, descargas):
+    /// ocultas, sueltan su proceso del motor antes que las demás.
+    stateless_page: HashSet<TabId>,
     /// Pestañas que anotaron una visita en la navegación en curso: si la página no carga, esa
     /// visita se quita.
     fresh_visit: HashSet<TabId>,
@@ -866,6 +875,7 @@ impl App {
             page_fullscreen: false,
             user_fullscreen: false,
             session_dirty: false,
+            session_written: None,
             save_debounce: SaveDebounce::default(),
             minimized_since: None,
             theme_chosen_by_user: false,
@@ -926,6 +936,8 @@ impl App {
             clipboard: ClipboardGuard::default(),
             typed_nav: HashSet::new(),
             history_url: HashMap::new(),
+            titled: HashMap::new(),
+            stateless_page: HashSet::new(),
             fresh_visit: HashSet::new(),
             page_replies: Vec::new(),
             consent: settings.consent,
@@ -1088,8 +1100,14 @@ impl App {
         // Un guardado en segundo plano falló: la sesión sigue sucia y se reintenta.
         if session_file::take_failure() {
             self.session_dirty = true;
+            self.session_written = None;
         }
         let installed = self.poll_shield();
+        if installed {
+            // El armado o la lectura de los motores dejó RAM que ya no se usa: se devuelve una
+            // vez a Windows en vez de esperar a que el equipo ande justo.
+            tn_shell::trim_own_memory();
+        }
         self.poll_tor();
         self.poll_push();
         self.poll_importer();
@@ -1881,8 +1899,17 @@ impl App {
                 if was_crashed {
                     return;
                 }
-                if let Some(url) = self.history_url.get(&id) {
+                // Muchas páginas reescriben el mismo título (contadores, reproductores): sin
+                // cambio no se toca la base, la franja ni la ventana.
+                let unchanged = tab.title() == title;
+                if let Some(url) = self.history_url.get(&id)
+                    && !(unchanged && self.titled.get(&id) == Some(url))
+                {
                     self.store.set_title(url.clone(), title.clone());
+                    self.titled.insert(id, url.clone());
+                }
+                if unchanged {
+                    return;
                 }
                 self.strip.set_title(id, &title);
                 self.access_title_changed(id);
@@ -1903,6 +1930,11 @@ impl App {
                 }
                 // Navegó: si volviera a no responder, se avisa de nuevo.
                 self.unresponsive.remove(&id);
+                if is_stateless_page(&url) {
+                    self.stateless_page.insert(id);
+                } else {
+                    self.stateless_page.remove(&id);
+                }
                 self.apply_night(id, &url);
                 self.apply_page_icon(id, &url);
                 self.interfaz_page_changed(id);
@@ -3225,6 +3257,8 @@ impl App {
         self.blocked_counts.borrow_mut().remove(&id);
         self.typed_nav.remove(&id);
         self.history_url.remove(&id);
+        self.titled.remove(&id);
+        self.stateless_page.remove(&id);
         self.fresh_visit.remove(&id);
         self.awaiting_environment.retain(|waiting| *waiting != id);
         self.interfaz_tab_closed(id);
@@ -3257,6 +3291,8 @@ impl App {
             }
             self.with_active_view(|view| view.set_visible(false));
             self.with_active_view(|view| view.set_low_memory(true));
+            // Minimizada no se dibuja nada: la RAM física propia vuelve a Windows.
+            tn_shell::trim_own_memory();
             return;
         }
         self.minimized_since = None;
@@ -3837,6 +3873,7 @@ impl App {
                         // `docs/soluciones/descarga-de-emergente-cerrada.md`).
                         || self.downloads.has_live(id.get()),
                     suspend_refused: self.suspend_refused.contains(&id),
+                    stateless: self.stateless_page.contains(&id),
                 }
             })
             .collect()
@@ -4127,18 +4164,40 @@ impl App {
             return;
         }
         let text = self.session_set().to_text();
+        let print = {
+            use std::hash::{Hash, Hasher};
+            let mut hasher = std::collections::hash_map::DefaultHasher::new();
+            text.hash(&mut hasher);
+            hasher.finish()
+        };
         if durable {
             match session_file::save_blocking(&self.paths.session, &text) {
-                Ok(()) => self.session_dirty = false,
+                Ok(()) => {
+                    self.session_dirty = false;
+                    self.session_written = Some(print);
+                }
                 Err(err) => log::warn!("no se pudo guardar la sesión: {err}"),
             }
+        } else if self.session_written == Some(print) {
+            // Igual a lo último escrito: nada que hacer.
         } else {
+            self.session_written = Some(print);
             // Si falla, el hilo lo anota y `drain` deja la sesión sucia otra vez.
             session_file::save_in_background(self.paths.session.clone(), text);
         }
         // Lo pendiente ya quedó escrito: un vencimiento tardío no repite la escritura.
         self.save_debounce.take_due();
     }
+}
+
+/// Página interna que se arma igual cada vez y no guarda nada a medias: nueva pestaña, ayuda y
+/// descargas. Historial y marcadores quedan fuera (pueden tener una búsqueda o una edición
+/// escrita), y ajustes, contraseñas e importar también.
+fn is_stateless_page(url: &str) -> bool {
+    matches!(
+        tn_pages::page_of(url),
+        Some(InternalPage::NewTab | InternalPage::Help | InternalPage::Downloads)
+    )
 }
 
 /// Pone arriba de las sugerencias la fila de lo escrito, como los navegadores comunes: buscarlo

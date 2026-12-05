@@ -113,6 +113,11 @@ pub fn effective_settings(base: &MemorySettings, pressure: MemoryPressure) -> Me
     }
 }
 
+/// Plazo de descarga de una página interna sin estado (nueva pestaña, ayuda, descargas): al
+/// volver se arma de nuevo en un instante desde los archivos del programa, así que no tiene
+/// sentido que guarde un proceso del motor por media hora.
+pub const STATELESS_DISCARD_AFTER: Duration = Duration::from_secs(3 * 60);
+
 /// Estado de la vista web de una pestaña.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ViewState {
@@ -136,6 +141,17 @@ pub struct TabMemoryInfo {
     pub protected: bool,
     /// WebView2 no quiso suspenderla. No se vuelve a pedir; solo cuenta su plazo de descarga.
     pub suspend_refused: bool,
+    /// Muestra una página interna sin estado: se descarga a los [`STATELESS_DISCARD_AFTER`].
+    pub stateless: bool,
+}
+
+/// Plazo de descarga de `tab`: el general, o el corto si su página no tiene estado.
+fn discard_after(settings: &MemorySettings, tab: &TabMemoryInfo) -> Duration {
+    if tab.stateless {
+        settings.discard_after.min(STATELESS_DISCARD_AFTER)
+    } else {
+        settings.discard_after
+    }
 }
 
 /// Orden que quien integra debe ejecutar.
@@ -177,7 +193,7 @@ pub fn plan_memory(settings: &MemorySettings, tabs: &[TabMemoryInfo]) -> Vec<Mem
         if !is_touchable(tab) {
             continue;
         }
-        if tab.hidden_for >= settings.discard_after {
+        if tab.hidden_for >= discard_after(settings, tab) {
             discards.push(tab);
             with_view -= 1;
         } else {
@@ -220,14 +236,13 @@ pub fn plan_memory(settings: &MemorySettings, tabs: &[TabMemoryInfo]) -> Vec<Mem
 /// Cuánto falta para que venza el próximo plazo de alguna pestaña. `None` si ninguna
 /// tiene un plazo pendiente; cero si alguno ya venció.
 pub fn next_check_in(settings: &MemorySettings, tabs: &[TabMemoryInfo]) -> Option<Duration> {
-    let first_deadline = settings.suspend_after.min(settings.discard_after);
     let mut best: Option<Duration> = None;
 
     for tab in dedup(tabs).iter().filter(|tab| is_touchable(tab)) {
+        let discard = discard_after(settings, tab);
+        let first_deadline = settings.suspend_after.min(discard);
         let remaining = match tab.state {
-            ViewState::Live if tab.suspend_refused => {
-                settings.discard_after.saturating_sub(tab.hidden_for)
-            }
+            ViewState::Live if tab.suspend_refused => discard.saturating_sub(tab.hidden_for),
             ViewState::Live => {
                 if tab.hidden_for >= first_deadline {
                     // Suspensión o descarga ya vencida.
@@ -236,7 +251,7 @@ pub fn next_check_in(settings: &MemorySettings, tabs: &[TabMemoryInfo]) -> Optio
                     first_deadline - tab.hidden_for
                 }
             }
-            ViewState::Suspended => settings.discard_after.saturating_sub(tab.hidden_for),
+            ViewState::Suspended => discard.saturating_sub(tab.hidden_for),
             ViewState::None => continue,
         };
         best = Some(best.map_or(remaining, |current| current.min(remaining)));
@@ -278,6 +293,7 @@ mod tests {
             hidden_for: secs(hidden),
             protected: false,
             suspend_refused: false,
+            stateless: false,
         }
     }
 
@@ -722,5 +738,29 @@ mod tests {
             next_check_in(&s, &[tab(i[0], ViewState::Live, 30)]),
             Some(secs(70))
         );
+    }
+
+    #[test]
+    fn stateless_internal_page_is_discarded_early() {
+        let a = ids(1)[0];
+        let s = MemorySettings::default();
+        let page = TabMemoryInfo {
+            stateless: true,
+            ..tab(a, ViewState::Live, 2 * MIN)
+        };
+        // Antes de los 3 min no se toca, y la próxima revisión es justo a los 3 min.
+        assert!(plan_memory(&s, &[page]).is_empty());
+        assert_eq!(next_check_in(&s, &[page]), Some(secs(MIN)));
+        let late = TabMemoryInfo {
+            hidden_for: secs(3 * MIN),
+            ..page
+        };
+        assert_eq!(plan_memory(&s, &[late]), vec![MemoryAction::Discard(a)]);
+        // Una página normal con el mismo tiempo oculta sigue viva.
+        let normal = TabMemoryInfo {
+            stateless: false,
+            ..late
+        };
+        assert!(plan_memory(&s, &[normal]).is_empty());
     }
 }

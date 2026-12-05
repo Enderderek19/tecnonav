@@ -68,7 +68,7 @@ pub use print_dialog::{MarginChoice, PrintAnswer, PrintChoices, PrintDestination
 pub use toast::{TOAST_APP_ID, show_own_toast, show_toast};
 pub use update_os::{
     UPDATE_PUBLIC_KEY_LEN, UPDATE_SIGNATURE_LEN, other_instances_running, system_shutting_down,
-    verify_update_signature, wait_for_installer,
+    trim_own_memory, verify_update_signature, wait_for_installer,
 };
 pub use window::{
     Waker, Window, WindowBounds, enable_dpi_awareness, escape_open_panel, live_window_count,

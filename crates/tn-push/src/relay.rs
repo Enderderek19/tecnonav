@@ -316,9 +316,14 @@ impl Session {
             .map(|_| ())
     }
 
-    /// Escucha hasta que la conexión se caiga o el servicio la cierre (quien llama decide cuándo
-    /// reintentar). Quieto, el hilo duerme en la lectura; despierta solo para el `{}`.
-    pub fn listen(&mut self, on_message: &mut dyn FnMut(Incoming) -> Handled) -> Result<()> {
+    /// Escucha hasta que la conexión se caiga, el servicio la cierre o `keep` diga que ya no hace
+    /// falta (quien llama decide cuándo reintentar). Quieto, el hilo duerme en la lectura; despierta
+    /// solo para el `{}`, y antes de mandarlo pregunta a `keep`: sin nada que escuchar, cierra.
+    pub fn listen(
+        &mut self,
+        keep: &dyn Fn() -> bool,
+        on_message: &mut dyn FnMut(Incoming) -> Handled,
+    ) -> Result<()> {
         if let Some(tcp) = self.tcp() {
             tcp.set_read_timeout(Some(KEEPALIVE)).map_err(net)?;
         }
@@ -335,6 +340,11 @@ impl Session {
                         std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
                     ) =>
                 {
+                    if !keep() {
+                        let _ = self.socket.close(None);
+                        let _ = self.socket.flush();
+                        return Ok(());
+                    }
                     self.send(&json!({}))?;
                 }
                 Err(err) => return Err(net(err)),

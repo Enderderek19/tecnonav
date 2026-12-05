@@ -18,7 +18,10 @@ use windows::Win32::{
             TH32CS_SNAPPROCESS,
         },
         RemoteDesktop::ProcessIdToSessionId,
-        Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject},
+        Threading::{
+            GetCurrentProcess, OpenProcess, PROCESS_SYNCHRONIZE, SetProcessWorkingSetSize,
+            WaitForSingleObject,
+        },
     },
     UI::WindowsAndMessaging::{GetSystemMetrics, SM_SHUTTINGDOWN},
 };
@@ -169,6 +172,19 @@ fn session_of(pid: u32) -> Option<u32> {
     unsafe { ProcessIdToSessionId(pid, &raw mut session) }
         .ok()
         .map(|()| session)
+}
+
+/// Devuelve a Windows la RAM física que este proceso ya no usa (lo que quedó del armado del
+/// escudo, imágenes ya decodificadas). Lo que haga falta otra vez vuelve solo, desde la lista de
+/// espera de Windows y sin leer el disco. Se llama una vez tras un trabajo grande o al minimizar;
+/// nunca por sondeo.
+pub fn trim_own_memory() {
+    // SAFETY: `GetCurrentProcess` es un pseudo identificador que no se cierra; con los dos topes
+    // en `usize::MAX` Windows saca del conjunto de trabajo todas las páginas que pueda.
+    let trimmed = unsafe { SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX) };
+    if let Err(err) = trimmed {
+        log::debug!("no se pudo recortar la memoria propia: {err}");
+    }
 }
 
 /// ¿Windows se está apagando o cerrando la sesión? Entonces no se arranca el instalador:

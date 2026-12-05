@@ -33,16 +33,23 @@ impl Store {
             return Err(StoreError::InvalidInput("ícono de sitio"));
         }
         let tx = self.conn.transaction()?;
+        let known = tx
+            .prepare_cached("SELECT 1 FROM favicons WHERE host = ?1")?
+            .exists([host])?;
         tx.prepare_cached(
             "INSERT INTO favicons (host, icon, seen) VALUES (?1, ?2, ?3)
              ON CONFLICT(host) DO UPDATE SET icon = excluded.icon, seen = excluded.seen",
         )?
         .execute(params![host, icon, seen])?;
-        tx.prepare_cached(
-            "DELETE FROM favicons WHERE host IN
-                 (SELECT host FROM favicons ORDER BY seen DESC, host LIMIT -1 OFFSET ?1)",
-        )?
-        .execute([MAX_FAVICON_HOSTS as i64])?;
+        // Solo un servidor nuevo puede pasar del tope: reemplazar uno conocido no hace barrer
+        // la tabla entera.
+        if !known {
+            tx.prepare_cached(
+                "DELETE FROM favicons WHERE host IN
+                     (SELECT host FROM favicons ORDER BY seen DESC, host LIMIT -1 OFFSET ?1)",
+            )?
+            .execute([MAX_FAVICON_HOSTS as i64])?;
+        }
         tx.commit()?;
         Ok(())
     }

@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "1.16.1"
+version = "1.16.2"
 edition = "2024"
 rust-version = "1.100"
 authors = ["TECNOSOFTT"]
@@ -99,6 +99,29 @@ opt-level = "s"
 opt-level = "s"
 
 [profile.release.package.ferrav]
+opt-level = "s"
+
+# Bóveda, avisos push y su cifrado (con argon2 fuera: la derivación de la clave debe seguir rápida),
+# el WebSocket del push y el JSON: corren al abrir el gestor, al llegar un aviso o al guardar.
+[profile.release.package.tn-vault]
+opt-level = "s"
+
+[profile.release.package.tn-push]
+opt-level = "s"
+
+[profile.release.package.tungstenite]
+opt-level = "s"
+
+[profile.release.package.p256]
+opt-level = "s"
+
+[profile.release.package.aes-gcm]
+opt-level = "s"
+
+[profile.release.package.chacha20poly1305]
+opt-level = "s"
+
+[profile.release.package.serde_json]
 opt-level = "s"
 
 # SQLite incluido (código C): solo corre en los hilos del almacén, la bóveda y la importación,

@@ -434,7 +434,9 @@ fn listen_loop(shared: &Shared) {
         let result = relay::connect(&relay::service(), &uaid, &channels).and_then(|mut session| {
             adopt_uaid(shared, &session.uaid);
             log::info!("push: conectado al servicio de push");
-            session.listen(&mut |m| {
+            // Sin suscripciones (se borró la última) la escucha se cierra en el siguiente latido.
+            let keep = || !shared.lock().file().subscriptions.is_empty();
+            session.listen(&keep, &mut |m| {
                 got_any = true;
                 on_incoming(shared, &m)
             })
@@ -447,6 +449,10 @@ fn listen_loop(shared: &Shared) {
                     wait = FIRST_RETRY;
                 }
             }
+        }
+        // Si ya no queda nada que escuchar, se vuelve arriba sin esperar: allí se apaga.
+        if shared.lock().file().subscriptions.is_empty() {
+            continue;
         }
         std::thread::sleep(wait);
         wait = (wait * 2).min(MAX_RETRY);
