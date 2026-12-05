@@ -1,0 +1,312 @@
+{
+    "esquema":  1,
+    "fecha":  "2026-11-23T18:09:14",
+    "escenario":  {
+                      "direcciones":  [
+                                          "https://www.google.com/search?q=barranquilla",
+                                          "https://es.wikipedia.org/wiki/Barranquilla",
+                                          "https://www.youtube.com/",
+                                          "https://github.com/rust-lang/rust",
+                                          "https://www.mercadolibre.com.co/",
+                                          "https://www.eltiempo.com/"
+                                      ],
+                      "esperaSeg":  45,
+                      "muestreoSeg":  20,
+                      "corridas":  3,
+                      "suspenderSeg":  0,
+                      "minimizado":  false,
+                      "braveSinOclusion":  true
+                  },
+    "contexto":  {
+                     "runtimeWebView2":  "157.0.4341.60",
+                     "brave":  "158.1.100.58",
+                     "commit":  "076b39d",
+                     "exeBytes":  4229632,
+                     "msedgeEnEjecucion":  false,
+                     "hilos":  12,
+                     "ramGB":  15.6,
+                     "windows":  "10.0.26200.0"
+                 },
+    "navegadores":  [
+                        {
+                            "nombre":  "TECNO NAV",
+                            "corridas":  3,
+                            "procesos":  {
+                                             "mediana":  13,
+                                             "min":  13,
+                                             "max":  13
+                                         },
+                            "privadaMB":  {
+                                              "mediana":  946.4,
+                                              "min":  946.1,
+                                              "max":  950
+                                          },
+                            "privadaMaxMB":  {
+                                                 "mediana":  951.6,
+                                                 "min":  951.4,
+                                                 "max":  955.4
+                                             },
+                            "trabajoMB":  {
+                                              "mediana":  1387.4,
+                                              "min":  1383.4,
+                                              "max":  1392.2
+                                          },
+                            "cpuReposoPct":  {
+                                                 "mediana":  0.382,
+                                                 "min":  0.376,
+                                                 "max":  0.389
+                                             },
+                            "ventanaMs":  {
+                                              "mediana":  68,
+                                              "min":  66,
+                                              "max":  88
+                                          },
+                            "porTipo":  [
+                                            {
+                                                "tipo":  "renderer",
+                                                "n":  6,
+                                                "privadaMB":  655.3,
+                                                "trabajoMB":  894.1,
+                                                "cpuMs":  516
+                                            },
+                                            {
+                                                "tipo":  "gpu-process",
+                                                "n":  1,
+                                                "privadaMB":  123.7,
+                                                "trabajoMB":  155.3,
+                                                "cpuMs":  391
+                                            },
+                                            {
+                                                "tipo":  "navegador",
+                                                "n":  1,
+                                                "privadaMB":  60.6,
+                                                "trabajoMB":  143.2,
+                                                "cpuMs":  31
+                                            },
+                                            {
+                                                "tipo":  "propio",
+                                                "n":  1,
+                                                "privadaMB":  56.5,
+                                                "trabajoMB":  74.8,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "utility:red",
+                                                "n":  1,
+                                                "privadaMB":  20.8,
+                                                "trabajoMB":  53,
+                                                "cpuMs":  16
+                                            },
+                                            {
+                                                "tipo":  "utility:almacenamiento",
+                                                "n":  1,
+                                                "privadaMB":  8.4,
+                                                "trabajoMB":  21.3,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "utility:audioservice",
+                                                "n":  1,
+                                                "privadaMB":  7.6,
+                                                "trabajoMB":  21.6,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "crashpad-handler",
+                                                "n":  1,
+                                                "privadaMB":  3.2,
+                                                "trabajoMB":  12.9,
+                                                "cpuMs":  0
+                                            }
+                                        ]
+                        },
+                        {
+                            "nombre":  "Brave",
+                            "corridas":  3,
+                            "procesos":  {
+                                             "mediana":  33,
+                                             "min":  32,
+                                             "max":  34
+                                         },
+                            "privadaMB":  {
+                                              "mediana":  1472.1,
+                                              "min":  1371.2,
+                                              "max":  1495.3
+                                          },
+                            "privadaMaxMB":  {
+                                                 "mediana":  1505.9,
+                                                 "min":  1502,
+                                                 "max":  1532
+                                             },
+                            "trabajoMB":  {
+                                              "mediana":  2563.2,
+                                              "min":  2347.5,
+                                              "max":  2607.9
+                                          },
+                            "cpuReposoPct":  {
+                                                 "mediana":  0.111,
+                                                 "min":  0.086,
+                                                 "max":  1.234
+                                             },
+                            "ventanaMs":  {
+                                              "mediana":  303,
+                                              "min":  303,
+                                              "max":  331
+                                          },
+                            "porTipo":  [
+                                            {
+                                                "tipo":  "renderer",
+                                                "n":  26,
+                                                "privadaMB":  1119.7,
+                                                "trabajoMB":  2011.2,
+                                                "cpuMs":  219
+                                            },
+                                            {
+                                                "tipo":  "gpu-process",
+                                                "n":  1,
+                                                "privadaMB":  148.6,
+                                                "trabajoMB":  186.2,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "navegador",
+                                                "n":  1,
+                                                "privadaMB":  95,
+                                                "trabajoMB":  208,
+                                                "cpuMs":  31
+                                            },
+                                            {
+                                                "tipo":  "utility:videocaptureservice",
+                                                "n":  1,
+                                                "privadaMB":  47.9,
+                                                "trabajoMB":  54,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "utility:red",
+                                                "n":  1,
+                                                "privadaMB":  40.6,
+                                                "trabajoMB":  75.1,
+                                                "cpuMs":  31
+                                            },
+                                            {
+                                                "tipo":  "utility:almacenamiento",
+                                                "n":  1,
+                                                "privadaMB":  10.6,
+                                                "trabajoMB":  21.4,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "utility:audioservice",
+                                                "n":  1,
+                                                "privadaMB":  8.5,
+                                                "trabajoMB":  20.6,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "crashpad-handler",
+                                                "n":  1,
+                                                "privadaMB":  2.5,
+                                                "trabajoMB":  9.6,
+                                                "cpuMs":  0
+                                            }
+                                        ]
+                        },
+                        {
+                            "nombre":  "Brave (sin oclusion nativa)",
+                            "corridas":  3,
+                            "procesos":  {
+                                             "mediana":  14,
+                                             "min":  14,
+                                             "max":  14
+                                         },
+                            "privadaMB":  {
+                                              "mediana":  1056.9,
+                                              "min":  1042.6,
+                                              "max":  1069.8
+                                          },
+                            "privadaMaxMB":  {
+                                                 "mediana":  1091.2,
+                                                 "min":  1072.4,
+                                                 "max":  1119.9
+                                             },
+                            "trabajoMB":  {
+                                              "mediana":  1627.7,
+                                              "min":  1605.2,
+                                              "max":  1631.4
+                                          },
+                            "cpuReposoPct":  {
+                                                 "mediana":  0.807,
+                                                 "min":  0.789,
+                                                 "max":  0.863
+                                             },
+                            "ventanaMs":  {
+                                              "mediana":  317,
+                                              "min":  305,
+                                              "max":  321
+                                          },
+                            "porTipo":  [
+                                            {
+                                                "tipo":  "renderer",
+                                                "n":  7,
+                                                "privadaMB":  661.8,
+                                                "trabajoMB":  1007.7,
+                                                "cpuMs":  609
+                                            },
+                                            {
+                                                "tipo":  "gpu-process",
+                                                "n":  1,
+                                                "privadaMB":  177.6,
+                                                "trabajoMB":  216.3,
+                                                "cpuMs":  625
+                                            },
+                                            {
+                                                "tipo":  "navegador",
+                                                "n":  1,
+                                                "privadaMB":  116.3,
+                                                "trabajoMB":  230.4,
+                                                "cpuMs":  766
+                                            },
+                                            {
+                                                "tipo":  "utility:videocaptureservice",
+                                                "n":  1,
+                                                "privadaMB":  48.3,
+                                                "trabajoMB":  53.9,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "utility:red",
+                                                "n":  1,
+                                                "privadaMB":  19.5,
+                                                "trabajoMB":  49.1,
+                                                "cpuMs":  78
+                                            },
+                                            {
+                                                "tipo":  "utility:almacenamiento",
+                                                "n":  1,
+                                                "privadaMB":  9.3,
+                                                "trabajoMB":  20.4,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "utility:audioservice",
+                                                "n":  1,
+                                                "privadaMB":  8.5,
+                                                "trabajoMB":  20.6,
+                                                "cpuMs":  0
+                                            },
+                                            {
+                                                "tipo":  "crashpad-handler",
+                                                "n":  1,
+                                                "privadaMB":  2.5,
+                                                "trabajoMB":  9.6,
+                                                "cpuMs":  0
+                                            }
+                                        ]
+                        }
+                    ],
+    "proporcionTecnoNavVsBrave":  {
+                                      "privadaPct":  "64",
+                                      "trabajoPct":  "54"
+                                  }
+}

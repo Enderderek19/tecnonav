@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TECNO NAV concepto H: ventana con pestaña y T</title>
+  <path id="pestana" fill="#8A8A8A" d="M40 56 V40 A16 16 0 0 1 56 24 H108 A16 16 0 0 1 124 40 V56 Z"/>
+  <path id="ventana" fill="#111111" fill-rule="evenodd" d="M60 64 H196 A36 36 0 0 1 232 100 V196 A36 36 0 0 1 196 232 H60 A36 36 0 0 1 24 196 V100 A36 36 0 0 1 60 64 Z M80 100 H176 V132 H144 V200 H130 A18 18 0 0 1 112 182 V132 H80 Z"/>
+</svg>

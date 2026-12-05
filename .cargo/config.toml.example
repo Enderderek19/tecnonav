@@ -1,0 +1,4 @@
+# Copie este archivo como `.cargo/config.toml` y ajuste la ruta.
+# Saca la carpeta de compilación (varios GB) del disco del código.
+[build]
+target-dir = "D:/TECNONAV-BUILD/target"

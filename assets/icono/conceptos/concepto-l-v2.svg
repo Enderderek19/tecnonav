@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TECNO NAV concepto L: órbita calada en la ventana</title>
+  <path id="pestana-activa" fill="#8A8A8A" d="M32 56 V40 A16 16 0 0 1 48 24 H100 A16 16 0 0 1 116 40 V56 Z"/>
+  <path id="pestana" fill="#111111" d="M124 56 V48 A12 12 0 0 1 136 36 H172 A12 12 0 0 1 184 48 V56 Z"/>
+  <path id="ventana" fill="#111111" fill-rule="evenodd" d="M60 64 H196 A36 36 0 0 1 232 100 V196 A36 36 0 0 1 196 232 H60 A36 36 0 0 1 24 196 V100 A36 36 0 0 1 60 64 Z M92 120 H164 V140 H140 V186 H128 A12 12 0 0 1 116 174 V140 H92 Z M195.6 129.9 A70 70 0 1 1 146.1 80.4 A7 7 0 0 1 142.5 93.9 A56 56 0 1 0 182.1 133.5 A7 7 0 0 1 195.6 129.9 Z M182.5 103.5 A10 10 0 1 0 162.5 103.5 A10 10 0 1 0 182.5 103.5 Z"/>
+</svg>

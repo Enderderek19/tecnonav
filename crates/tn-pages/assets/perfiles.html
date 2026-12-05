@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Perfiles</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="data-page">
+
+<header class="top rise">
+  <p class="brand">
+    <img class="solo-claro" src="simbolo-color.png" alt="" width="34" height="27">
+    <img class="solo-nocturno" src="simbolo-blanco.png" alt="" width="34" height="27">
+    <span>TECNO NAV</span>
+  </p>
+</header>
+
+<main class="doc rise r1">
+  <header class="band">
+    <h1 id="t-perfiles">¿Qué perfil quiere abrir?</h1>
+    <p>Cada perfil abre su propia ventana, con sus cuentas, sus contraseñas, su historial y sus marcadores.</p>
+  </header>
+
+  <ul id="perfiles" class="picker" aria-labelledby="t-perfiles"></ul>
+  <p id="estado" class="picker-status" role="status"></p>
+
+  <p class="picker-foot"><a href="ajustes.html#perfiles">Administrar perfiles</a></p>
+</main>
+
+<script src="perfiles.js"></script>
+</body>
+</html>

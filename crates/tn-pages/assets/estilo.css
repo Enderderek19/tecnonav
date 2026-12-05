@@ -1,0 +1,1238 @@
+/* Páginas internas de TECNO NAV. Marca TECNOSOFTT: colores planos, sin sombras ni brillos.
+   Siguen el tema del navegador por `prefers-color-scheme` (el navegador fija el esquema del perfil). */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fuentes/IBMPlexSans-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fuentes/IBMPlexMono-Medium.ttf") format("truetype");
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #F3F8FC;
+  --dots: #CDE6F4;
+  --card: #FAFCFD;
+  --line: #D9E1E8;
+  --text: #3C4858;
+  --head: #16365F;
+  --strong: #0B1E37;
+  --accent: #1E7A80;
+  --mark: #59C7CF;
+  --danger: #AB2A26;
+  --btn: #16365F;
+  --btn-ink: #FFFFFF;
+  --btn-hover: #59C7CF;
+  --btn-hover-ink: #0B1E37;
+  --navy: #16365F;
+  --teal: #59C7CF;
+  --on-navy-2: #C3D1DF;
+  --field-line: #8295A6;
+  --card-hover-line: #16365F73;
+  --tile: #D6F3F6;
+  --tile-ink: #16365F;
+  --panel: #FAFCFD;
+  --soft: #F3F7FB;
+  --muted: #586474;
+  --inv: #FFFFFF;
+  --danger-ink: #FFFFFF;
+  --ok: #1B7B4F;
+  --warn: #7A5A12;
+  --warn-bg: #FDE68A;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #232528;
+    --dots: #2F3136;
+    --card: #2C2E32;
+    --line: #3A3D42;
+    --text: #B8BDC4;
+    --head: #E6E8EA;
+    --strong: #E6E8EA;
+    --accent: #59C7CF;
+    --danger: #F08A84;
+    --btn: #59C7CF;
+    --btn-ink: #1B1C1F;
+    --btn-hover: #74D5DC;
+    --btn-hover-ink: #09172A;
+    --field-line: #727983;
+    --card-hover-line: #59C7CF73;
+    --tile: #36393E;
+    --tile-ink: #E6E8EA;
+    --panel: #2C2E32;
+    --soft: #313338;
+    --muted: #AAB0B8;
+    --inv: #1B1C1F;
+    --danger-ink: #1B1C1F;
+    --ok: #3DD68C;
+    --warn: #F2C94C;
+    --warn-bg: #36393E;
+  }
+  .solo-claro { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  .solo-nocturno { display: none; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body {
+  margin: 0 auto;
+  max-width: 1088px;
+  min-height: 100vh;
+  padding: 24px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  color: var(--text);
+  font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif;
+}
+main { display: flex; flex-direction: column; gap: 48px; }
+h1, h2, p, ul { margin: 0; }
+a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Rótulos de la marca */
+.eyebrow {
+  font: 600 13px/1.4 Inter, "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Cabecera */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+  font: 600 15px/1 "IBM Plex Sans", "Segoe UI", sans-serif;
+  letter-spacing: .06em;
+  color: var(--head);
+}
+.brand img { width: 34px; height: auto; }
+.clock {
+  display: flex; gap: 16px;
+  font: 500 13px/1 "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.clock #hora { color: var(--strong); }
+
+/* Saludo y búsqueda. La pieza protagonista de la nueva pestaña es la cifra (.stats). */
+.hero {
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  padding: 48px 0 40px;
+  text-align: center;
+  border-radius: 28px;
+  /* Trama de puntos de la marca (DESIGN.md §6). */
+  background-image: radial-gradient(circle, var(--dots) 1.6px, transparent 1.8px);
+  background-size: 30px 30px;
+}
+h1 {
+  font: 600 clamp(32px, 4.4vw, 52px)/1.1 "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--head);
+}
+h1 em { font-style: normal; color: var(--accent); }
+.search {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; max-width: 680px; height: 64px;
+  margin-top: 12px; padding: 0 8px 0 24px;
+  background: var(--card);
+  border: 1px solid var(--field-line);
+  border-radius: 999px;
+  transition: border-color .16s ease-out;
+}
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.search svg { flex: none; color: var(--text); }
+.search input {
+  flex: 1; min-width: 0; height: 48px;
+  border: 0; outline: 0; background: transparent;
+  color: var(--strong);
+  font: 16px Inter, "Segoe UI", sans-serif;
+}
+.search input::placeholder { color: var(--text); }
+.search button {
+  height: 48px; padding: 0 28px;
+  border: 0; border-radius: 999px;
+  background: var(--btn); color: var(--btn-ink);
+  font: 600 16px Inter, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background-color .16s ease-out, color .16s ease-out;
+}
+.search button:hover, .search button:focus-visible { background: var(--btn-hover); color: var(--btn-hover-ink); }
+
+/* Nueva pestaña: la búsqueda ocupa el centro; la casa aparece en una sola nota discreta */
+.new-tab main { flex: 1; justify-content: center; }
+.new-tab .hero { padding: 48px 0; }
+.notes {
+  list-style: none; padding: 0; margin-top: 8px;
+  max-width: 680px;
+  font-size: 14px; line-height: 1.5;
+}
+.notes a {
+  display: block; width: fit-content; margin-top: 4px;
+  font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace;
+}
+.notes a, .quiet-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color .16s ease-out, text-decoration-color .16s ease-out;
+}
+.notes a:hover, .notes a:focus-visible, .quiet-link:hover, .quiet-link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Pie */
+footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  margin-top: auto;
+  font-size: 13px;
+}
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line); border-radius: 4px;
+  font: 500 12px/1.6 "IBM Plex Mono", Consolas, monospace;
+  color: var(--strong);
+  white-space: nowrap;
+}
+/* Una combinación de teclas (Ctrl + X) no se parte entre dos líneas. */
+.combo { white-space: nowrap; }
+
+/* Aviso de sitio peligroso */
+.warning-page { justify-content: center; }
+.warning {
+  display: flex; flex-direction: column; gap: 16px;
+  max-width: 640px; margin: 0 auto; padding: 40px 0;
+}
+.warning h1 { font-size: clamp(30px, 4vw, 44px); }
+.danger { color: var(--danger); }
+.site {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border-left: 3px solid var(--danger);
+  background: var(--card);
+  font: 500 16px/1.4 "IBM Plex Mono", Consolas, monospace;
+  color: var(--strong);
+  overflow-wrap: anywhere;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 12px; }
+.btn-primary, .btn-quiet {
+  min-height: 48px; padding: 0 24px;
+  border-radius: 8px;
+  font: 600 16px Inter, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+}
+.btn-primary { border: 0; background: var(--btn); color: var(--btn-ink); }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--btn-hover); color: var(--btn-hover-ink); }
+.btn-primary:disabled, .btn-danger:disabled { opacity: .5; cursor: default; }
+.btn-primary:disabled:hover { background: var(--btn); color: var(--btn-ink); }
+.btn-danger:disabled:hover { background: var(--danger); color: var(--danger-ink); }
+.btn-quiet { border: 1px solid var(--field-line); background: transparent; color: var(--text); }
+.btn-quiet:hover, .btn-quiet:focus-visible { border-color: var(--danger); color: var(--danger); }
+.fine { font-size: 14px; }
+
+/* Enlaces discretos de la cabecera */
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+.nav-links kbd { margin-left: 4px; }
+/* Por debajo de 1500 px los atajos no caben junto a la fecha: la cabecera queda en una fila. */
+@media (max-width: 1499px) { .nav-links kbd { display: none; } }
+
+/* Páginas de datos: consentimiento, historial y marcadores. Sobrias, densas y legibles. */
+.data-page { max-width: 840px; gap: 32px; }
+.doc { gap: 20px; }
+.doc h1 { font-size: clamp(28px, 3.6vw, 40px); }
+.doc h2 { font: 600 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif; color: var(--head); }
+.lead { font-size: 16px; max-width: 64ch; }
+.consent-list { display: flex; flex-direction: column; gap: 16px; }
+.consent-item {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.consent-item p { max-width: 68ch; font-size: 15px; }
+.tag {
+  align-self: flex-start;
+  font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace;
+  color: var(--accent);
+}
+.consent-item .tag { font-size: 13px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 32px; font-weight: 600; color: var(--strong); cursor: pointer; }
+.check input, .row input[type="checkbox"] { flex: none; width: 18px; height: 18px; accent-color: var(--btn); }
+.consent-item .check { align-items: flex-start; }
+.consent-item .check input { margin: 4px 0 0; }
+.check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.check-note { font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--text); }
+.consent-list > .consent-item > .tag { margin-left: 28px; }
+.status { min-height: 1.6em; font-size: 14px; color: var(--accent); }
+.status.is-error { color: var(--danger); }
+
+.field {
+  min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--field-line); border-radius: 8px;
+  background-color: var(--panel); color: var(--strong);
+  font: 15px Inter, "Segoe UI", sans-serif;
+}
+.field:focus-visible { border-color: var(--accent); outline: 0; box-shadow: 0 0 0 1px var(--accent); }
+.field:disabled, .mk-field:disabled { opacity: .6; }
+.btn-quiet:disabled { opacity: .5; cursor: default; }
+.btn-quiet:disabled:hover { border-color: var(--field-line); color: var(--text); }
+.btn-danger {
+  min-height: 44px; padding: 0 20px;
+  border: 0; border-radius: 8px;
+  background: var(--danger); color: var(--danger-ink);
+  font: 600 15px Inter, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.btn-danger:hover, .btn-danger:focus-visible { background: var(--strong); color: var(--bg); }
+.btn-mini {
+  min-height: 32px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: transparent; color: var(--text);
+  font: 13px Inter, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.btn-mini { color: var(--head); }
+/* Botón pequeño: se invierte al pasar encima (DESIGN.md §7). */
+.btn-mini:hover, .btn-mini:focus-visible { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+.btn-mini:disabled { opacity: .5; cursor: default; }
+.btn-mini:disabled:hover { background: transparent; border-color: var(--line); color: var(--head); }
+.btn-mini.is-danger { border-color: var(--danger); color: var(--danger); }
+.btn-mini.is-danger:hover, .btn-mini.is-danger:focus-visible { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
+.confirm {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line); border-left: 3px solid var(--danger);
+  border-radius: 8px;
+}
+.confirm h2 { font: 600 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif; color: var(--head); }
+
+.day { display: flex; flex-direction: column; gap: 12px; }
+.day h2::first-letter { text-transform: uppercase; }
+.rows { list-style: none; padding: 0; display: flex; flex-direction: column; }
+.row {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 44px; padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row .time, .row .kind {
+  flex: none; min-width: 48px;
+  font: 500 13px/1 "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.row .kind { min-width: 64px; }
+.what { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.title {
+  min-width: 0; overflow-wrap: anywhere;
+  color: var(--strong); font-size: 15px; text-decoration: none;
+}
+a.title:hover, a.title:focus-visible { color: var(--accent); text-decoration: underline; }
+.host { font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace; color: var(--text); overflow-wrap: anywhere; }
+.row-actions { flex: none; display: flex; gap: 8px; }
+.empty { padding: 24px 0; list-style: none; max-width: 56ch; }
+
+/* Nueva pestaña: la cifra de la sesión (protagonista) y los sitios frecuentes */
+.new-tab h1 { font-size: clamp(28px, 3.2vw, 40px); }
+.stats {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 100%; max-width: 680px; margin-top: 8px; padding: 24px;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--line); border-radius: 16px;
+}
+.stats .eyebrow { color: var(--text); }
+.stats[hidden], .sites[hidden], .profile-note[hidden], .start[hidden] { display: none; }
+.stat-num {
+  font: 500 clamp(40px, 5vw, 64px)/1 "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--head);
+}
+.stats.is-zero .stat-num { font-size: 40px; }
+.stat-cap { max-width: 52ch; font-size: 15px; text-wrap: balance; }
+.stat-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px;
+  margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); width: 100%;
+}
+.stat-row[hidden], .stat-note[hidden] { display: none; }
+.stat-row div { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; }
+.stat-row dt { font-size: 13px; }
+.stat-mid {
+  margin: 0;
+  font: 500 28px/1 "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--strong);
+}
+.stat-tag {
+  margin-left: 4px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12px; letter-spacing: .02em;
+}
+.stat-note { margin-top: 4px; font-size: 12px; text-align: center; }
+.stat-side { margin-top: 12px; font-size: 14px; }
+.stat-small {
+  font: 500 16px/1 "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--strong);
+}
+@media (prefers-color-scheme: dark) {
+  .stat-num { color: var(--teal); }
+}
+
+/* Primeros pasos y aviso de perfil nuevo */
+.start {
+  width: 100%; max-width: 680px; margin-top: 8px; padding: 16px 16px 16px 24px;
+  display: flex; align-items: center; gap: 8px 24px; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+}
+.start-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.start h2 { font: 600 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif; color: var(--head); }
+.start ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.start a {
+  display: inline-flex; align-items: center; min-height: 32px;
+  color: var(--accent); font-weight: 600; font-size: 14px; text-underline-offset: 3px;
+}
+.profile-note {
+  max-width: 62ch; padding: 12px 16px; border-radius: 10px;
+  background: var(--tile); color: var(--tile-ink); font-size: 14px; line-height: 1.5;
+}
+
+.sites { width: 100%; max-width: 880px; margin-top: 8px; }
+.sites ul {
+  list-style: none; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px;
+}
+.site-link {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 96px; padding: 8px 4px;
+  border: 1px solid transparent; border-radius: 12px;
+  color: var(--text); text-decoration: none;
+  transition: border-color .16s ease-out, color .16s ease-out;
+}
+.site-link:hover, .site-link:focus-visible { border-color: var(--card-hover-line); }
+/* Cuadro de ícono de DESIGN.md §7: fondo teal muy claro, letra navy. */
+.site-tile {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--tile); color: var(--tile-ink);
+  font: 500 20px/1 "IBM Plex Mono", Consolas, monospace;
+}
+.site-name {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px;
+}
+
+.num { margin-left: auto; font: 500 14px/1.4 "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--strong); }
+.row .field { flex: 1 1 180px; min-width: 0; min-height: 36px; }
+.dot { flex: none; width: 12px; height: 12px; border: 1px solid var(--line); border-radius: 50%; background: var(--accent); }
+.mono { font: 500 14px/1.4 "IBM Plex Mono", Consolas, monospace; }
+
+/* Gestor de contraseñas: cifras y códigos en IBM Plex Mono, medidor y hoja imprimible */
+.code-box {
+  display: inline-block; max-width: 100%; margin: 0; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  font: 500 16px/1.5 "IBM Plex Mono", Consolas, monospace; letter-spacing: .04em;
+  color: var(--strong); overflow-wrap: anywhere; user-select: all;
+}
+.code-box:empty { display: none; }
+.meter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; }
+.meter-row meter { width: 200px; max-width: 100%; height: 12px; }
+.notas { white-space: pre-wrap; }
+.notas-campo { min-height: 96px; padding: 10px 14px; resize: vertical; }
+@media print {
+  .nav, .top, footer, .tabs, .page-head, .status, .actions { display: none !important; }
+  .app { display: block; }
+  .band, .band h2, .band p, .form { background: #FFFFFF; color: #000000; border: 0; }
+  body { background: #FFFFFF; color: #000000; }
+  .code-box { border-color: #000000; color: #000000; font-size: 18px; }
+}
+
+/* Entrada: el contenido sube un poco al abrir la pestaña */
+.rise { animation: rise .5s ease-out both; }
+.r1 { animation-delay: .04s; }
+.r2 { animation-delay: .08s; }
+.r3 { animation-delay: .14s; }
+.r4 { animation-delay: .22s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Páginas de administración ----------
+   Contraseñas, Marcadores, Historial, Importar y Ajustes comparten barra lateral, cabecera con el
+   dato como título, franja navy con lo que está abierto y grupos de filas. */
+
+.app {
+  display: grid; grid-template-columns: 248px minmax(0, 1fr); align-items: start; gap: 0;
+  max-width: none; margin: 0; padding: 0;
+}
+.ico {
+  flex: none; width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Barra lateral */
+.nav {
+  position: sticky; top: 0;
+  display: flex; flex-direction: column; gap: 24px;
+  height: 100vh; padding: 24px 16px;
+  background: var(--panel); border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px; padding: 0 8px;
+  font: 600 15px/1 "IBM Plex Sans", "Segoe UI", sans-serif; letter-spacing: .06em; color: var(--head);
+}
+.nav-logo {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 11px; background: #FFFFFF; border: 1px solid var(--line);
+}
+.nav-logo img { display: block; }
+.nav-list { display: flex; flex-direction: column; gap: 4px; }
+.nav-group { padding: 8px 12px 4px; font-size: 12px; color: var(--muted); }
+.nav-group ~ .nav-group { margin-top: 16px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px;
+  border-radius: 8px; color: var(--text); text-decoration: none;
+  font: 500 15px/1.3 Inter, "Segoe UI", sans-serif;
+  transition: background-color .16s ease-out, color .16s ease-out;
+}
+.nav-item:hover { background: var(--bg); color: var(--strong); }
+.nav-item[aria-current] { background: var(--tile); color: var(--tile-ink); font-weight: 600; }
+.nav-foot { margin-top: auto; padding: 16px 12px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* Área de trabajo */
+.work {
+  display: flex; flex-direction: column; gap: 24px;
+  width: 100%; max-width: 976px; margin: 0 auto; padding: 48px 48px 64px;
+}
+/* Al entrar con la sección en la dirección (#personas) se ve desde la cabecera. */
+.work > section { scroll-margin-top: 100vh; }
+.work-wide { max-width: 1240px; }
+/* Sin «both»: un transform que queda al terminar ancla los avisos fijos a la página, no a la ventana. */
+.work.rise { animation-duration: .24s; animation-fill-mode: backwards; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.page-title { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.work h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.015em; max-width: 30ch; text-wrap: balance; }
+.page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mk-num { font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.search-box {
+  display: flex; align-items: center; gap: 12px;
+  flex: 1 1 320px; min-width: 0; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--field-line); border-radius: 8px; background: var(--panel); color: var(--muted);
+}
+.page-tools .search-box { width: 340px; }
+.search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.search-box input {
+  flex: 1; min-width: 0; min-height: 42px; border: 0; outline: 0; background: transparent;
+  color: var(--strong); font: 15px Inter, "Segoe UI", sans-serif;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-box .icon-btn { width: 32px; height: 32px; margin-right: -8px; }
+
+/* Pestañas de sección */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 24px; border-bottom: 1px solid var(--line); }
+.tab {
+  display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -1px; padding: 0;
+  border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer;
+  color: var(--text); font: 500 15px/1 Inter, "Segoe UI", sans-serif; text-decoration: none;
+  transition: color .16s ease-out, border-color .16s ease-out;
+}
+.tab:hover { color: var(--strong); border-bottom-color: var(--field-line); }
+.tab[aria-current] { color: var(--head); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* Franja navy: nombra lo que está abierto */
+.band {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px;
+  padding: 24px; border-radius: 16px; background: #16365F; color: #C3D1DF;
+}
+.band > h2, .band > p { flex: 1 1 100%; }
+.band > h2 + p { margin-top: -8px; }
+.band-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 260px; }
+.band h2 {
+  font: 600 28px/1.2 "IBM Plex Sans", "Segoe UI", sans-serif; letter-spacing: -.01em;
+  color: #FFFFFF; overflow-wrap: anywhere;
+}
+.band p { max-width: 68ch; font-size: 15px; line-height: 1.5; }
+.band strong { color: #FFFFFF; }
+.band a { color: #FFFFFF; text-underline-offset: 3px; }
+.band :focus-visible { outline-color: #59C7CF; }
+.band-num, .band-kicker { font: 500 14px/1.4 "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.band .band-num, .band .band-kicker, .band .band-kicker a { color: #59C7CF; }
+.band .band-num { font-size: 14px; }
+.band-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.band-kicker a:not([href]) { text-decoration: none; }
+.band > .band-actions, .band > .band-text { flex: 0 1 auto; }
+.band > .band-text { flex: 1 1 260px; }
+.band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.band-btn, .band-del {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  min-height: 40px; padding: 0 16px; border: 1px solid #FFFFFF; border-radius: 8px;
+  background: transparent; color: #FFFFFF; font: 600 14px Inter, "Segoe UI", sans-serif; cursor: pointer;
+  transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+}
+.band-btn .ico, .band-del .ico { width: 16px; height: 16px; }
+.band-btn:hover, .band-btn:focus-visible { background: #FFFFFF; color: #16365F; }
+.band-btn:disabled { opacity: .5; cursor: default; }
+.band-btn:disabled:hover { background: transparent; color: #FFFFFF; }
+.band-del { border-color: #2B5C99; color: #C3D1DF; }
+.band-del:hover, .band-del:focus-visible { border-color: #F08A84; background: #F08A84; color: #0B1E37; }
+.band-link {
+  padding: 8px; border: 0; background: transparent; cursor: pointer;
+  color: #C3D1DF; font: 600 14px Inter, "Segoe UI", sans-serif;
+  text-decoration: underline; text-decoration-color: #2B5C99; text-underline-offset: 3px;
+}
+.band-link:hover { color: #FFFFFF; }
+.band-bar { position: sticky; top: 16px; z-index: 2; align-items: center; padding: 12px 24px; }
+.band-bar > p { flex: 0 1 auto; color: #FFFFFF; }
+.band-bar .band-num { font-size: 20px; }
+.chip {
+  display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 6px;
+  font: 500 12px/1.4 Inter, "Segoe UI", sans-serif; letter-spacing: .02em;
+}
+.band .chip { color: #FFFFFF; border-color: #FFFFFF66; }
+
+@media (max-height: 800px) {
+  .work { padding-top: 32px; }
+}
+
+/* Grupos de filas */
+.pane { display: flex; flex-direction: column; gap: 24px; }
+.group { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.group-head { padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.group-head h3, .duo-item h3 { font: 600 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif; color: var(--head); margin: 0; }
+.group-head p { max-width: 72ch; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.set {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 32px;
+  padding: 16px 24px;
+}
+.set + .set, .rows + .set { border-top: 1px solid var(--line); }
+label.set { cursor: pointer; transition: background-color .16s ease-out; }
+label.set:hover { background: var(--soft); }
+.set-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 68ch; }
+.set-text > :not(.set-name) { font-size: 14px; line-height: 1.5; color: var(--muted); }
+#sale-del-equipo .set-text { gap: 8px; }
+.set-name { font: 600 15px/1.4 Inter, "Segoe UI", sans-serif; color: var(--strong); }
+.set-tag { margin-left: 8px; font: 500 13px/1.4 "IBM Plex Mono", Consolas, monospace; color: var(--accent); white-space: nowrap; }
+.set-value { color: var(--strong); text-align: right; overflow-wrap: anywhere; }
+.set > .field { flex: none; width: 220px; }
+.set > .btn-sec { flex: none; }
+.set-actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.set-more { max-width: 640px; padding: 0 24px 24px; }
+.set-more + .set { border-top: 1px solid var(--line); }
+.set-form { display: flex; align-items: center; gap: 8px; flex: 0 1 380px; min-width: 0; }
+.set-form .field { flex: 1; min-width: 0; }
+.group .rows { padding: 0 24px; }
+.group .row { min-height: 52px; }
+.group .row:last-child { border-bottom: 0; }
+.row .tag { align-self: center; }
+.group .empty { padding: 16px 0; font-size: 14px; color: var(--muted); }
+.group .confirm { margin: 0 24px 24px; }
+
+/* Ajustes › Desarrollo: banderas del motor a la vista. */
+.flag-name { font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
+.group-head .flag-name { margin-top: 6px; }
+.dev-flag.is-pedida { outline: 2px solid var(--mark); outline-offset: -2px; }
+.group.dev-flag.is-pedida { outline-offset: -1px; }
+.dev-restart {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+  padding: 16px 24px; border-radius: 16px; background: var(--navy); color: #FFFFFF;
+}
+.dev-restart p { max-width: 60ch; font-size: 15px; line-height: 1.5; color: #FFFFFF; }
+.dev-restart .btn-primary { flex: none; background: var(--teal); color: #0B1E37; }
+.dev-restart .btn-primary:hover, .dev-restart .btn-primary:focus-visible { background: #FFFFFF; color: #16365F; }
+#dev-sugeridos:empty { display: none; }
+#dev-sugeridos .row { border-bottom: 1px dashed var(--line); }
+#dev-sitios .empty { padding: 16px 0; }
+
+/* Permisos de sitios: un sitio por fila; al abrirlo, todos sus permisos con su respuesta. */
+#permisos .empty { padding: 16px 0; }
+.perm-site { border-bottom: 1px solid var(--line); }
+.perm-site:last-child { border-bottom: 0; }
+.perm-head {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 6px 0;
+  list-style: none; cursor: pointer;
+}
+.perm-head::-webkit-details-marker { display: none; }
+.perm-site-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 6px 0; }
+.perm-host { font: 600 15px/1.4 Inter, "Segoe UI", sans-serif; color: var(--strong); overflow-wrap: anywhere; }
+.perm-summary { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.perm-head::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: 0 6px 4px 4px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); transition: transform .16s ease-out;
+}
+details[open] > .perm-head::after { transform: rotate(-135deg); margin-bottom: -4px; }
+.perm-head:hover .perm-host, .perm-head:focus-visible .perm-host { color: var(--accent); }
+.perm-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.perm-list { list-style: none; padding: 0 0 4px; margin: 0; border-top: 1px solid var(--line); }
+.perm-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  padding: 10px 0 10px 16px;
+}
+.perm-row + .perm-row { border-top: 1px solid var(--line); }
+.perm-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.perm-name { font: 600 14px/1.4 Inter, "Segoe UI", sans-serif; color: var(--strong); }
+.perm-detail { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.perm-choice { flex: none; width: 150px; min-height: 36px; padding: 0 10px; font-size: 14px; }
+.perm-choice.is-permitir { border-color: var(--accent); color: var(--accent); }
+.perm-choice.is-bloquear { border-color: var(--danger); color: var(--danger); }
+.perm-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  padding: 12px 0 16px 16px; border-top: 1px solid var(--line);
+}
+.perm-foot-text { font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) {
+  .perm-row { flex-wrap: wrap; padding-left: 0; }
+  .perm-choice { width: 100%; }
+  .perm-foot { padding-left: 0; }
+}
+
+/* Interruptor */
+.switch {
+  flex: none; appearance: none; position: relative; width: 44px; height: 24px; margin: 0;
+  border: 1px solid var(--field-line); border-radius: 999px; background: var(--soft); cursor: pointer;
+  transition: background-color .16s ease-out, border-color .16s ease-out;
+}
+.switch::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--field-line);
+  transition: transform .16s ease-out, background-color .16s ease-out;
+}
+.switch:checked { background: var(--btn); border-color: var(--btn); }
+.switch:checked::before { transform: translateX(20px); background: var(--btn-ink); }
+.switch:disabled { opacity: .5; cursor: default; }
+
+/* Botones */
+.btn-sec {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--head); border-radius: 8px;
+  background: transparent; color: var(--head); text-decoration: none; white-space: nowrap;
+  font: 600 14px Inter, "Segoe UI", sans-serif; cursor: pointer;
+  transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+}
+.btn-sec .ico { width: 16px; height: 16px; }
+.btn-sec:hover, .btn-sec:focus-visible { background: var(--head); color: var(--inv); }
+.btn-sec:disabled { opacity: .5; cursor: default; }
+.btn-sec:disabled:hover { background: transparent; color: var(--head); }
+.btn-sec.is-danger { border-color: var(--danger); color: var(--danger); }
+.btn-sec.is-danger:hover, .btn-sec.is-danger:focus-visible { background: var(--danger); color: var(--danger-ink); }
+.app .btn-primary { min-height: 44px; font-size: 14px; }
+.app .btn-mini .ico { width: 15px; height: 15px; }
+.app .btn-mini { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 8px; font-weight: 500; white-space: nowrap; }
+.btn-ico { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; }
+.btn-ico .ico { width: 16px; height: 16px; }
+.link-btn {
+  min-height: 44px; padding: 0 4px; border: 0; background: transparent; cursor: pointer;
+  color: var(--accent); font: 600 14px Inter, "Segoe UI", sans-serif;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+}
+.link-btn:hover, .link-btn:focus-visible { text-decoration-color: var(--accent); }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: background-color .16s ease-out, color .16s ease-out, opacity .16s ease-out;
+}
+.icon-btn .ico { width: 16px; height: 16px; }
+.icon-btn:hover, .icon-btn:focus-visible { background: var(--btn); color: var(--btn-ink); }
+.icon-btn.is-danger:hover, .icon-btn.is-danger:focus-visible { background: var(--danger); color: var(--danger-ink); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+.icon-btn:disabled:hover { background: transparent; color: var(--muted); }
+
+/* Avisos: flotan abajo y no mueven la página */
+.toast {
+  position: fixed; left: calc(248px + 24px); bottom: 24px; z-index: 10;
+  max-width: min(560px, calc(100vw - 248px - 48px)); min-height: 0; padding: 12px 16px;
+  border-radius: 10px; background: #0B1E37; color: #FFFFFF; cursor: pointer;
+  font-size: 14px; line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(22, 54, 95, .08), 0 2px 6px rgba(22, 54, 95, .04);
+}
+.toast.is-error { background: #AB2A26; color: #FFFFFF; }
+.toast:empty { display: none; }
+.toast.is-brief { animation: toast 5s ease-out both; }
+@keyframes toast {
+  0% { opacity: 0; transform: translateY(8px); visibility: visible; }
+  4%, 92% { opacity: 1; transform: translateY(0); visibility: visible; }
+  100% { opacity: 0; transform: translateY(0); visibility: hidden; }
+}
+.hint-box { padding: 12px 16px; border-radius: 10px; background: var(--tile); color: var(--tile-ink); font-size: 14px; }
+.hint { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* Formularios */
+.form {
+  display: flex; flex-direction: column; gap: 16px; max-width: 640px; padding: 24px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+}
+.f-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.f-field > label:not(.check) { font: 600 14px/1.4 Inter, "Segoe UI", sans-serif; color: var(--head); }
+.f-field .field { width: 100%; }
+.f-row { display: flex; gap: 8px; }
+.f-row .field { flex: 1; min-width: 0; }
+.f-short .field { width: 120px; }
+.field.file { padding: 8px; }
+.field.file::file-selector-button {
+  min-height: 28px; margin-right: 12px; padding: 0 12px; border: 1px solid var(--head); border-radius: 6px;
+  background: transparent; color: var(--head); font: 600 13px Inter, "Segoe UI", sans-serif; cursor: pointer;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.app .check { font-weight: 500; font-size: 15px; }
+.app .actions { margin-top: 8px; gap: 12px 16px; }
+.more { justify-content: center; }
+.more-box { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.group.more-box { border-radius: 16px; }
+.more-box > summary {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; cursor: pointer;
+  font: 600 15px/1.4 Inter, "Segoe UI", sans-serif; color: var(--strong); list-style: none;
+}
+.group.more-box > summary { min-height: 56px; padding: 0 24px; }
+.more-box > summary::-webkit-details-marker { display: none; }
+.more-box > summary::after {
+  content: ""; width: 8px; height: 8px; margin-left: auto; border: solid var(--muted); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg); transition: transform .16s ease-out;
+}
+.more-box[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.more-box > summary:hover { background: var(--soft); }
+.more-box > summary.is-danger { color: var(--danger); }
+.form.set-more { max-width: 640px; padding: 0 24px 24px; border: 0; background: transparent; }
+.more-body { display: flex; flex-direction: column; gap: 16px; max-width: none; padding: 0 16px 16px; border: 0; background: transparent; }
+.group.more-box .more-body { max-width: 640px; padding: 8px 24px 24px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.duo-item { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.duo-item p { margin-top: 8px; font-size: 14px; line-height: 1.55; }
+.hint.is-error { color: var(--danger); }
+
+/* Puerta de la bóveda: crear, desbloquear y hoja */
+.door { display: flex; justify-content: center; padding: 48px 24px; border-radius: 20px;
+  background-image: radial-gradient(circle, var(--dots) 1.6px, transparent 1.8px); background-size: 30px 30px; }
+.door { flex-direction: column; align-items: center; }
+.door > .band { width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; }
+.door > .form { width: 100%; max-width: 480px; border-top: 0; border-radius: 0 0 16px 16px; }
+.v-loading { min-height: 240px; }
+
+/* Bóveda: lista a la izquierda, lo abierto a la derecha */
+.vault { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+.v-list {
+  position: sticky; top: 24px;
+  display: flex; flex-direction: column; max-height: max(420px, calc(100vh - 260px));
+  border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden;
+}
+.v-list-head { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+.v-list-head .search-box { flex: 1 1 0; }
+/* Al editar, el único botón lleno es Guardar. */
+.vault.is-editing .v-list-head .btn-primary:not(:hover, :focus-visible) { background: transparent; color: var(--head); box-shadow: inset 0 0 0 1px var(--head); }
+.v-rows { list-style: none; padding: 8px; overflow-y: auto; }
+.v-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 12px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--text); text-align: left; cursor: pointer;
+  font: 400 14px/1.4 Inter, "Segoe UI", sans-serif;
+  transition: background-color .16s ease-out;
+}
+.v-row:hover { background: var(--soft); }
+.v-row.is-active { background: #16365F; color: #C3D1DF; }
+.v-tile {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; border-radius: 10px; background: var(--tile); color: var(--tile-ink);
+  font: 500 20px/1 "IBM Plex Mono", Consolas, monospace;
+}
+.v-row.is-active .v-tile { background: #0B1E37; color: #59C7CF; }
+.v-row-text { display: flex; flex-direction: column; min-width: 0; }
+.v-row-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-row-name { font-size: 15px; font-weight: 600; color: var(--strong); }
+.v-row-user { font-size: 13px; }
+.v-row-site { font: 500 12px/1.5 "IBM Plex Mono", Consolas, monospace; color: var(--muted); }
+.v-row.is-active .v-row-name { color: #FFFFFF; }
+.v-row.is-active .v-row-site { color: #C3D1DF; }
+.v-rows .empty { padding: 16px 12px; font-size: 14px; }
+.v-side { min-width: 0; }
+.v-empty {
+  display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 240px; padding: 32px;
+  border: 1px dashed var(--field-line); border-radius: 16px;
+}
+.v-empty p:last-child { max-width: 42ch; }
+.v-detail, .v-edit { display: flex; flex-direction: column; gap: 16px; }
+.v-edit .form { max-width: none; }
+.v-back { align-self: flex-start; display: none; }
+.v-field {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+  padding: 12px 24px; min-height: 72px;
+}
+.v-field + .v-field { border-top: 1px solid var(--line); }
+.v-field-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 200px; }
+.v-field-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.v-label { font-size: 12px; line-height: 1.4; letter-spacing: .02em; color: var(--muted); }
+.v-value { font-size: 16px; line-height: 1.4; color: var(--strong); overflow-wrap: anywhere; }
+.v-value.mono { font-size: 16px; }
+.v-value.totp-code { font: 500 28px/1.2 "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.v-label .mono { font-size: 12px; }
+.v-reveal { display: flex; flex-direction: column; gap: 8px; flex: 1 1 100%; padding: 8px 0 4px; }
+.v-reveal label { font: 600 14px/1.4 Inter, "Segoe UI", sans-serif; color: var(--head); }
+.v-reveal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.v-reveal-row .field { flex: 1 1 200px; min-width: 0; max-width: 320px; }
+
+/* Historial */
+.days { display: flex; flex-direction: column; gap: 24px; }
+.day h2 { font: 600 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif; color: var(--head); }
+.day .rows { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; padding: 0; }
+.day .row { position: relative; min-height: 44px; padding: 4px 8px 4px 16px; }
+.day .row:last-child { border-bottom: 0; }
+.day .row:hover { background: var(--soft); }
+.day .row.is-chosen { background: var(--tile); }
+.day .row .icon-btn { opacity: 0; }
+.day .row:hover .icon-btn, .day .row .icon-btn:focus-visible { opacity: 1; }
+.day .what { flex-wrap: nowrap; }
+.day .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.day .host { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.days > .empty { padding: 32px; border: 1px dashed var(--field-line); border-radius: 16px; max-width: none; }
+/* Descargas */
+.dl-open {
+  padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left;
+  color: var(--strong); font: 15px Inter, "Segoe UI", sans-serif;
+}
+.dl-open:hover, .dl-open:focus-visible { color: var(--accent); text-decoration: underline; }
+.dl-gone { color: var(--muted); }
+.dl-icon { flex: none; width: 32px; height: 32px; }
+.dl-icon.is-gone { opacity: .45; }
+.day .dl-note { flex: none; font-size: 13px; color: var(--muted); }
+.dl-size { flex: none; min-width: 72px; margin-left: 0; text-align: right; font-size: 13px; color: var(--text); }
+.day .row .dl-act { opacity: 1; }
+#vaciar .checks { flex-direction: column; gap: 4px; }
+@media (max-width: 640px) {
+  .day .dl-open, .day .dl-gone { white-space: normal; overflow-wrap: anywhere; }
+  .dl-size { min-width: 0; }
+}
+.confirm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+/* Importar */
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 24px 0; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; padding-top: 0; }
+.step-num { font: 500 14px/1.6 "IBM Plex Mono", Consolas, monospace; color: var(--accent); }
+.step-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.step-body h2 { font: 600 20px/1.3 "IBM Plex Sans", "Segoe UI", sans-serif; color: var(--head); }
+.step-body > p { max-width: 68ch; }
+.options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.option {
+  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel); cursor: pointer;
+  transition: border-color .16s ease-out, background-color .16s ease-out;
+}
+.option:hover { border-color: var(--field-line); }
+.option:has(input:checked) { background: #16365F; border-color: #16365F; }
+.option input { width: 18px; height: 18px; margin: 0; accent-color: var(--mark); }
+.option-text { display: flex; flex-direction: column; min-width: 0; }
+.option-name { font: 600 15px/1.4 Inter, "Segoe UI", sans-serif; color: var(--strong); }
+.option-meta { font-size: 13px; color: var(--muted); }
+.option:has(input:checked) .option-name { color: #FFFFFF; }
+.option:has(input:checked) .option-meta { color: #C3D1DF; }
+
+/* Marcadores: árbol de carpetas y tabla densa */
+.mk-body { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 24px; align-items: start; }
+.mk-side {
+  position: sticky; top: 24px;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+}
+.mk-side-label { padding: 0 12px; font-size: 12px; color: var(--muted); }
+.mk-tree { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 60vh; overflow-y: auto; }
+.mk-tree-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 40px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: 8px; background: transparent;
+  color: var(--text); font: 500 14px Inter, "Segoe UI", sans-serif; text-align: left; cursor: pointer;
+}
+.mk-tree-item:hover { background: var(--soft); color: var(--strong); }
+.mk-tree-item.is-active { background: var(--tile); color: var(--tile-ink); font-weight: 600; }
+.mk-tree-item.is-drop { border-color: var(--mark); background: var(--tile); color: var(--tile-ink); }
+.mk-tree-item.is-dragging, .mk-row.is-dragging { opacity: .45; }
+.mk-tree-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-tree-count {
+  flex: none; font: 500 12px/1 "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.mk-side-hint { padding: 12px 12px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+.mk-work { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mk-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: #C3D1DF; }
+.mk-crumbs:empty { display: none; }
+.mk-crumb {
+  padding: 4px 0; border: 0; background: transparent; cursor: pointer;
+  color: #C3D1DF; font: inherit; text-decoration: underline; text-decoration-color: #2B5C99; text-underline-offset: 3px;
+}
+.mk-crumb:hover, .mk-crumb:focus-visible { color: #FFFFFF; text-decoration-color: #59C7CF; }
+.mk-sep { color: #8FA6BE; }
+.mk-new {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+}
+.mk-new .mk-field { flex: 1 1 220px; max-width: 420px; }
+.mk-searching .mk-new, .mk-searching .mk-band-del, .mk-searching #carpeta-nueva { display: none; }
+.mk-band-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.mk-band-del {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px;
+  border: 1px solid #2B5C99; border-radius: 8px; background: transparent; cursor: pointer;
+  color: #C3D1DF; font: 500 13px Inter, "Segoe UI", sans-serif;
+  transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+}
+.mk-band-del .ico { width: 15px; height: 15px; }
+.mk-band-del:hover, .mk-band-del:focus-visible { border-color: #F08A84; background: #F08A84; color: #0B1E37; }
+.mk-link {
+  flex: none; padding: 4px 0; border: 0; background: transparent; cursor: pointer;
+  color: var(--accent); font: 600 14px Inter, "Segoe UI", sans-serif;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+}
+.mk-link:hover, .mk-link:focus-visible { text-decoration-color: var(--accent); }
+
+.mk-table { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.mk-rows { list-style: none; padding: 0; margin: 0; }
+.mk-row {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 200px) 156px;
+  align-items: center; gap: 12px; min-height: 48px; padding: 4px 12px 4px 8px;
+  border-top: 1px solid var(--line);
+}
+.mk-row-head {
+  min-height: 40px; border-top: 0; background: var(--soft);
+  font: 600 12px/1 Inter, "Segoe UI", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.mk-row-head > span { font: inherit; color: inherit; letter-spacing: inherit; }
+.mk-rows .mk-row:hover { background: var(--soft); }
+.mk-c-n { display: flex; align-items: center; justify-content: center; color: var(--field-line); }
+.mk-c-n .ico { width: 16px; height: 16px; cursor: grab; }
+.mk-rows .mk-row:hover .mk-c-n .ico { color: var(--muted); }
+.mk-c-name { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--head); }
+.mk-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--strong); font: 500 15px Inter, "Segoe UI", sans-serif; text-decoration: none;
+}
+a.mk-name:hover, a.mk-name:focus-visible { color: var(--accent); text-decoration: underline; }
+.mk-folder { padding: 0; border: 0; background: transparent; cursor: pointer; font-weight: 600; text-align: left; }
+.mk-folder:hover, .mk-folder:focus-visible { color: var(--accent); }
+.mk-c-host {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace; color: var(--muted);
+}
+.mk-c-act { display: flex; justify-content: flex-end; gap: 0; }
+/* Editar y borrar siempre se ven, en gris; subir y bajar aparecen al pasar el ratón o con foco. */
+.mk-rows .mk-mover { opacity: 0; }
+.mk-rows .mk-row:hover .mk-mover, .mk-rows .mk-row:focus-within .mk-mover { opacity: 1; }
+.mk-rows .mk-row:hover .mk-mover:disabled, .mk-rows .mk-row:focus-within .mk-mover:disabled { opacity: .3; }
+/* Menú del clic derecho */
+.mk-menu {
+  position: fixed; z-index: 20; display: flex; flex-direction: column; min-width: 240px; padding: 4px;
+  border: 1px solid var(--field-line); border-radius: 8px; background: var(--panel);
+}
+.mk-menu-item {
+  min-height: 40px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+  color: var(--strong); font: 500 14px Inter, "Segoe UI", sans-serif; text-align: left;
+}
+.mk-menu-item:hover, .mk-menu-item:focus-visible { background: var(--btn); color: var(--btn-ink); outline: 0; }
+.mk-menu-item.is-danger { color: var(--danger); }
+.mk-menu-item.is-danger:hover, .mk-menu-item.is-danger:focus-visible { background: var(--danger); color: var(--danger-ink); }
+.mk-row.drop-antes { box-shadow: inset 0 2px 0 var(--mark); }
+.mk-row.drop-despues { box-shadow: inset 0 -2px 0 var(--mark); }
+.mk-row.drop-dentro { background: var(--tile); }
+.mk-empty { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-top: 1px solid var(--line); }
+.mk-empty-text { max-width: 62ch; }
+.mk-row-head[hidden] { display: none; }
+.mk-row.is-editing { grid-template-columns: minmax(0, 1fr); align-items: start; background: var(--soft); padding: 12px 16px 16px; }
+.mk-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 16px; align-items: end; }
+.mk-edit-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mk-edit-field .eyebrow { font-size: 12px; }
+.mk-field {
+  min-width: 0; min-height: 40px; padding: 0 12px;
+  border: 1px solid var(--field-line); border-radius: 8px; background: var(--panel);
+  color: var(--strong); font: 14px Inter, "Segoe UI", sans-serif;
+}
+.mk-field:focus-visible { border-color: var(--accent); outline: 0; box-shadow: 0 0 0 1px var(--accent); }
+.mk-edit-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin: 4px 0 0; }
+.mk-btn-sm { min-height: 40px; padding: 0 20px; font-size: 14px; }
+.keys { font-size: 13px; color: var(--muted); }
+
+/* En oscuro la franja es una tarjeta gris: el teal queda como único acento. */
+@media (prefers-color-scheme: dark) {
+  .band { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .band h2, .band strong, .band a, .band-bar > p { color: var(--strong); }
+  .band-btn { border-color: var(--head); color: var(--head); }
+  .band-btn:hover, .band-btn:focus-visible { background: var(--head); color: var(--inv); }
+  .band-btn:disabled:hover { background: transparent; color: var(--head); }
+  .band-del, .mk-band-del { border-color: var(--field-line); color: var(--text); }
+  .band-link, .mk-crumbs, .mk-crumb { color: var(--text); text-decoration-color: var(--field-line); }
+  .band-link:hover, .mk-crumb:hover, .mk-crumb:focus-visible { color: var(--strong); }
+  .band .chip { color: var(--text); border-color: var(--field-line); }
+  .mk-sep { color: var(--muted); }
+  .v-row.is-active { background: var(--tile); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+  .v-row.is-active .v-tile { background: var(--bg); }
+  .v-row.is-active .v-row-name { color: var(--strong); }
+  .v-row.is-active .v-row-site { color: var(--muted); }
+  .option:has(input:checked) { background: var(--tile); border-color: var(--accent); }
+  .option:has(input:checked) .option-name { color: var(--strong); }
+  .option:has(input:checked) .option-meta { color: var(--muted); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .toast { background: #E6E8EA; color: #1B1C1F; box-shadow: none; }
+  .toast.is-error { background: #F08A84; color: #1B1C1F; }
+}
+@media (hover: none) {
+  .day .row .icon-btn, .mk-rows .mk-mover { opacity: 1; }
+}
+
+@media (max-width: 1120px) {
+  .work { padding: 32px 24px 48px; }
+  .mk-body { grid-template-columns: minmax(0, 1fr); }
+  .mk-side { position: static; }
+  .mk-tree { max-height: 220px; }
+  .vault { grid-template-columns: 288px minmax(0, 1fr); gap: 16px; }
+}
+
+/* Ventana angosta: la barra lateral pasa arriba y la bóveda muestra una columna */
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .nav {
+    position: static; height: auto; flex-direction: row; align-items: center; gap: 8px;
+    padding: 8px 16px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto;
+  }
+  .nav-brand > span:last-child, .nav-group, .nav-foot { display: none; }
+  .nav-brand { padding: 0; }
+  .nav-list { flex-direction: row; }
+  .nav-item { padding: 0 12px; white-space: nowrap; }
+  .work { padding: 24px 16px 48px; }
+  .work h1 { font-size: 28px; }
+  .page-tools, .page-tools .search-box { width: 100%; }
+  .toast { left: 16px; max-width: calc(100vw - 32px); }
+  .vault { grid-template-columns: minmax(0, 1fr); }
+  .vault.is-open .v-list { display: none; }
+  .vault:not(.is-open) .v-empty { display: none; }
+  .v-list { position: static; max-height: none; }
+  .v-back { display: block; }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .mk-row { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .mk-row-head > .mk-c-act, .mk-row > .mk-c-host { display: none; }
+  .mk-edit { grid-template-columns: minmax(0, 1fr); }
+  .mk-rows .mk-mover { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .nav-item:not([aria-current]) > span { display: none; }
+  .set { flex-direction: column; align-items: stretch; }
+  label.set { flex-direction: row; align-items: flex-start; }
+  .set > .field { width: 100%; }
+  .set-value { text-align: left; }
+  .set-form { flex-basis: auto; }
+  .band { padding: 16px; }
+  .band h2 { font-size: 24px; }
+  .door { padding: 16px 0; }
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .day .what { flex-wrap: wrap; }
+  .day .host { max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  body { padding: 16px 16px 24px; gap: 32px; }
+  main { gap: 40px; }
+  .hero { padding: 32px 0 24px; }
+  .search { height: 56px; padding-left: 16px; }
+  .search button { height: 40px; padding: 0 18px; }
+  .new-tab .hero { padding: 40px 0 32px; }
+  .clock #fecha { display: none; }
+  .data-page { padding: 16px 16px 24px; }
+  .row { flex-wrap: wrap; }
+  .row-actions { width: 100%; }
+  .consent-item { padding: 14px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Bienvenida en una sola pantalla: el botón «Empezar» queda siempre a la vista */
+.welcome-lines { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 20px; color: var(--strong); }
+.consent-detail { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.consent-detail > summary {
+  display: flex; align-items: center; min-height: 44px; padding: 0 20px;
+  color: var(--accent); font-weight: 600; font-size: 15px; cursor: pointer; text-underline-offset: 3px;
+}
+.consent-detail[open] > summary { border-bottom: 1px solid var(--line); }
+.consent-detail > summary { list-style: none; }
+.consent-detail > summary::-webkit-details-marker { display: none; }
+.consent-detail > summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-left: auto;
+  border: solid var(--accent); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg); transition: transform .16s ease-out;
+}
+.consent-detail[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.consent-detail > .consent-item { border: 0; border-radius: 0; background: transparent; }
+.consent-detail > .consent-item + .consent-item { border-top: 1px solid var(--line); }
+.consent-bar { position: sticky; bottom: 0; z-index: 2; margin-top: 0; padding: 12px 0; background: var(--bg); border-top: 1px solid var(--line); }
+/* Ventana de poca altura (portátil de 1366 x 768): el detalle no queda debajo de la barra de «Empezar» */
+@media (max-height: 680px) {
+  .welcome { gap: 24px; padding-top: 16px; }
+  .welcome .doc { gap: 12px; }
+  .welcome .doc h1 { font-size: clamp(28px, 3.6vw, 32px); }
+  .welcome .welcome-lines { gap: 0; font-size: 18px; }
+  .welcome .consent-list { gap: 12px; }
+  .welcome .consent-list > .consent-item { padding-top: 12px; padding-bottom: 12px; }
+  .welcome .consent-bar { padding: 8px 0; }
+}
+
+/* Ayuda y atajos */
+.atajos { width: 100%; border-collapse: collapse; }
+.atajos th, .atajos td { padding: 10px 24px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.atajos thead th { border-top: 0; background: var(--soft); color: var(--muted); font-weight: 600; }
+.atajos tbody th { background: var(--soft); color: var(--head); font: 600 14px/1.5 Inter, "Segoe UI", sans-serif; }
+.atajos td:first-child { width: 55%; color: var(--strong); }
+
+/* Ventana de poca altura: la franja se compacta. Va al final para ganar a las reglas por ancho. */
+@media (max-height: 800px) {
+  .band { padding: 16px 24px; }
+  .band-bar { padding: 12px 24px; }
+  .band h2 { font-size: 20px; }
+}
+
+/* «¿Qué perfil quiere abrir?»: una tarjeta por perfil */
+.band > h1 {
+  flex: 1 1 100%;
+  font: 600 32px/1.2 "IBM Plex Sans", "Segoe UI", sans-serif; letter-spacing: -.01em;
+  color: #FFFFFF; overflow-wrap: anywhere;
+}
+.band > h1 + p { margin-top: -8px; }
+.picker {
+  list-style: none; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px;
+}
+.picker-card {
+  width: 100%; min-height: 176px; padding: 24px 16px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+  color: var(--head); font: inherit; cursor: pointer;
+  transition: border-color .16s ease-out;
+}
+.picker-card:hover, .picker-card:focus-visible { border-color: var(--head); }
+.picker-avatar {
+  display: flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #16365F; color: #FFFFFF;
+  font: 600 28px/1 "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+.picker-name {
+  max-width: 100%; text-align: center; overflow-wrap: anywhere;
+  font: 600 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+.picker-tag { font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace; color: var(--accent); }
+.picker-status { min-height: 1.6em; color: var(--muted); font-size: 14px; }
+.picker-foot a {
+  display: inline-flex; align-items: center; min-height: 32px;
+  color: var(--accent); font-weight: 600; font-size: 14px; text-underline-offset: 3px;
+}

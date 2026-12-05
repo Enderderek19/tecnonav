@@ -1,0 +1,6 @@
+# Canal estable para no descargar una segunda copia de la toolchain en el disco C.
+# La versión mínima la fija `rust-version` en Cargo.toml.
+# Antes de la salida pública se fija la versión exacta (docs/seguridad.md, capa 6).
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

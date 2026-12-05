@@ -1,0 +1,23 @@
+[package]
+name = "tn-vault"
+description = "Bóveda de contraseñas: derivación de la clave maestra, cifrado por elemento y generador."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes = { workspace = true }
+argon2 = { workspace = true }
+chacha20poly1305 = { workspace = true }
+getrandom = { workspace = true }
+hkdf = { workspace = true }
+hmac = { workspace = true }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+zeroize = { workspace = true }
+
+[lints]
+workspace = true

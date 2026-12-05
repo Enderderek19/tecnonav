@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Bienvenido a TECNO NAV</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="data-page welcome">
+
+<header class="top rise">
+  <p class="brand">
+    <img class="solo-claro" src="simbolo-color.png" alt="" width="34" height="27">
+    <img class="solo-nocturno" src="simbolo-blanco.png" alt="" width="34" height="27">
+    <span>TECNO NAV</span>
+  </p>
+</header>
+
+<main class="doc rise r1">
+  <h1 id="titulo">Bienvenido a TECNO NAV</h1>
+
+  <ul id="lineas" class="welcome-lines">
+    <li>Bloquea anuncios y sitios peligrosos.</li>
+    <li>Lo suyo se queda en este equipo.</li>
+    <li>Nada opcional sale sin su permiso.</li>
+  </ul>
+  <p id="novedad" class="hint-box" hidden>TECNO NAV ahora puede actualizarse solo. Es lo único que cambió: sus marcadores, su historial y sus contraseñas siguen igual. Revise las dos opciones y pulse «Guardar y continuar».</p>
+
+  <form id="formulario" class="consent-list" novalidate>
+    <section class="consent-item" aria-labelledby="t-actualizaciones">
+      <h2 id="t-actualizaciones" class="sr">Actualizaciones</h2>
+      <label class="check"><input id="actualizaciones" type="checkbox" checked> <span class="check-text"><span class="check-name">Actualizar TECNO NAV automáticamente.</span> <span class="check-note">Las versiones nuevas y sus correcciones de seguridad se instalan solas al cerrar el navegador. Se consulta una vez al día GitHub, el sitio donde TECNOSOFTT las publica.</span></span></label>
+      <p class="tag">Recomendado · viene encendida · se cambia después en Ajustes</p>
+      <p id="nota-portatil" class="tag" hidden>Esta copia es portátil y no se actualiza sola. La opción vale cuando instale TECNO NAV con el instalador.</p>
+    </section>
+
+    <section class="consent-item" aria-labelledby="t-smartscreen">
+      <h2 id="t-smartscreen" class="sr">Protección adicional</h2>
+      <label class="check"><input id="smartscreen" type="checkbox"> <span class="check-text"><span class="check-name">Activar la protección adicional de Microsoft (SmartScreen).</span> <span class="check-note">Microsoft recibe las direcciones que usted abre.</span></span></label>
+      <p id="tag-smartscreen" class="tag">Opcional · viene apagada · se cambia después en Ajustes</p>
+    </section>
+
+    <details class="consent-detail">
+      <summary>Ver el detalle de lo que sale de este equipo</summary>
+
+      <section class="consent-item" aria-labelledby="t-listas">
+        <h2 id="t-listas">Listas de bloqueo</h2>
+        <p class="tag">Necesario para el escudo</p>
+        <p>Para bloquear anuncios y sitios peligrosos, el navegador descarga listas públicas: EasyList, EasyPrivacy y EasyList Spanish (desde easylist.to y easylist-downloads.adblockplus.org), las de uBlock Origin con sus recursos (desde ublockorigin.github.io y raw.githubusercontent.com) y las listas de malware y phishing de malware-filter (desde malware-filter.gitlab.io). Se descargan cuando la copia local tiene más de un día. Solo se baja la lista; no se envía nada suyo. Si las desactiva, el escudo deja de actualizarse.</p>
+      </section>
+
+      <section class="consent-item" aria-labelledby="t-actualizaciones-detalle">
+        <h2 id="t-actualizaciones-detalle">Actualización automática de TECNO NAV</h2>
+        <p class="tag">Recomendado · viene encendida</p>
+        <p>Una vez al día, al abrir el navegador, TECNO NAV pregunta a GitHub (github.com, el sitio donde TECNOSOFTT publica el programa) si hay una versión nueva. Si la hay, la descarga, comprueba que es la auténtica de TECNOSOFTT y la instala cuando usted cierra todas las ventanas de TECNO NAV. No le interrumpe ni toca sus datos. GitHub ve la dirección IP de este equipo, como cualquier sitio que usted visita; no se envía nada suyo. Si la apaga, TECNO NAV se queda en la versión que tiene, sin las correcciones nuevas, hasta que usted instale la siguiente a mano; en Ayuda se explica cómo.</p>
+      </section>
+
+      <section class="consent-item" aria-labelledby="t-runtime">
+        <h2 id="t-runtime">Motor de páginas de Microsoft</h2>
+        <p class="tag">Necesario, no se puede apagar del todo</p>
+        <p>TECNO NAV muestra las páginas con WebView2, el motor de Microsoft Edge. Ese motor se comunica por su cuenta con Microsoft para actualizarse y para recibir su configuración. No lo controlamos, y por eso lo declaramos aquí.</p>
+      </section>
+
+      <section class="consent-item" aria-labelledby="t-smartscreen-detalle">
+        <h2 id="t-smartscreen-detalle">SmartScreen de Microsoft</h2>
+        <p class="tag">Opcional · viene apagado</p>
+        <p>Si lo activa, Microsoft recibe la dirección de las páginas que usted abre para compararlas con su lista de sitios fraudulentos y de descargas dañinas. Le protege de más sitios peligrosos que el escudo solo, a cambio de compartir esas direcciones con Microsoft.</p>
+      </section>
+
+      <section class="consent-item" aria-labelledby="t-push">
+        <h2 id="t-push">Avisos de los sitios</h2>
+        <p class="tag">Opcional · solo si usted permite avisos a un sitio</p>
+        <p>Cuando usted deja que un sitio le envíe avisos y el sitio se suscribe, TECNO NAV se conecta al servicio de avisos de Mozilla (el mismo que usa Firefox) para recibirlos, como Chrome y Edge hacen con los de Google y Microsoft. El servicio recibe un número aleatorio de este equipo y los avisos cifrados; no puede leerlos ni sabe qué páginas abre. Quitar el permiso de avisos al sitio lo da de baja.</p>
+      </section>
+
+      <section class="consent-item" aria-labelledby="t-tor">
+        <h2 id="t-tor">Ventana privada con Tor</h2>
+        <p class="tag">Opcional · solo cuando usted la abre</p>
+        <p>Si abre una ventana privada con Tor (Alt+Shift+N), lo que navegue en ella sale cifrado por la red Tor y los sitios no ven su IP. Para entrar, Tor se conecta a los puentes oficiales de The Tor Project (obfs4 y snowflake; snowflake usa servidores públicos para encontrar un puente). Su proveedor de internet ve que usa un puente, no qué sitios abre.</p>
+      </section>
+    </details>
+
+    <p class="actions consent-bar">
+      <button id="guardar" class="btn-primary" type="submit">Empezar</button>
+      <span id="estado" class="status" role="status" aria-live="polite"></span>
+    </p>
+  </form>
+</main>
+
+<footer class="rise r2">
+  <p>Un desarrollo de TECNOSOFTT, Baranoa, Atlántico</p>
+</footer>
+
+<script src="consentimiento.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ajustes</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="app">
+
+<aside class="nav">
+  <p class="nav-brand">
+    <span class="nav-logo"><img src="simbolo-color.png" alt="" width="30" height="24"></span>
+    <span>TECNO NAV</span>
+  </p>
+  <nav class="nav-list" aria-label="Administración">
+    <p class="eyebrow nav-group">Sus datos</p>
+    <a class="nav-item" href="marcadores.html" title="Marcadores (Ctrl+Shift+O)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>Marcadores</span></a>
+    <a class="nav-item" href="historial.html" title="Historial (Ctrl+H)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Historial</span></a>
+    <a class="nav-item" href="descargas.html" title="Descargas (Ctrl+J)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Descargas</span></a>
+    <a class="nav-item" href="contrasenas.html" title="Contraseñas (Ctrl+Shift+L)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></svg><span>Contraseñas</span></a>
+    <p class="eyebrow nav-group">Navegador</p>
+    <a class="nav-item" href="importar.html" title="Importar desde otro navegador"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg><span>Importar</span></a>
+    <a class="nav-item" href="ajustes.html" aria-current="page" title="Ajustes (Ctrl+,)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Ajustes</span></a>
+    <a class="nav-item" href="ayuda.html" title="Ayuda y atajos (F1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Ayuda y atajos</span></a>
+  </nav>
+  <p class="nav-foot">Todo se guarda en este equipo.</p>
+</aside>
+
+<main class="work rise">
+  <header class="page-head">
+    <div class="page-title">
+      <p class="eyebrow">TECNO NAV · Navegador</p>
+      <h1>Ajustes</h1>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones de los ajustes">
+    <a class="tab" href="#general">General</a>
+    <a class="tab" href="#privacidad">Privacidad y escudo</a>
+    <a class="tab" href="#rendimiento">Rendimiento</a>
+    <a class="tab" href="#perfiles">Perfiles</a>
+    <a class="tab" href="#desarrollo">Desarrollo</a>
+    <a class="tab" href="#acerca">Acerca de</a>
+  </nav>
+
+  <p id="mensaje" class="status toast" role="status" aria-live="polite"></p>
+
+  <section id="general" class="pane" aria-labelledby="t-general">
+    <header class="band">
+      <h2 id="t-general">General</h2>
+      <p>Cómo se ve TECNO NAV y dónde guarda lo que descarga.</p>
+    </header>
+    <div class="group">
+      <div class="set">
+        <div class="set-text">
+          <label class="set-name" for="tema">Tema de TECNO NAV</label>
+          <p>Cambia la ventana, estas páginas y los sitios que traen su propio modo oscuro.</p>
+        </div>
+        <select id="tema" class="field">
+          <option value="claro">Claro</option>
+          <option value="nocturno">Oscuro</option>
+          <option value="sistema">Como Windows</option>
+        </select>
+      </div>
+      <label class="set">
+        <span class="set-text">
+          <span class="set-name">Oscurecer todas las páginas</span>
+          <span>Oscurece los sitios que no traen su propio modo oscuro. También está en el menú y con Alt+Shift+D. Para un solo sitio, Alt+Shift+A.</span>
+        </span>
+        <input id="noche" class="switch" type="checkbox" role="switch">
+      </label>
+      <label class="set">
+        <span class="set-text">
+          <span class="set-name">Mostrar la barra de marcadores</span>
+          <span>La franja con sus sitios guardados, bajo la barra de direcciones. También con Ctrl+Shift+B.</span>
+        </span>
+        <input id="barra-marcadores" class="switch" type="checkbox" role="switch">
+      </label>
+      <div class="set">
+        <div class="set-text">
+          <p class="set-name">Navegador predeterminado</p>
+          <p id="predeterminado-texto">Comprobando…</p>
+        </div>
+        <button id="predeterminado-boton" class="btn-sec" type="button">Elegirlo en Windows</button>
+      </div>
+    </div>
+    <div id="noche-sitios" class="group" hidden>
+      <header class="group-head">
+        <h3>Sitios que no se oscurecen</h3>
+        <p>Estos se ven como son aunque «Oscurecer todas las páginas» esté encendido.</p>
+      </header>
+      <ul id="sitios-claros" class="rows"></ul>
+    </div>
+    <div class="group">
+      <header class="group-head">
+        <h3>Descargas</h3>
+        <p>Los archivos que baja se guardan en esta carpeta.</p>
+      </header>
+      <div class="set">
+        <div class="set-text">
+          <p class="set-name">Carpeta de descargas</p>
+          <p id="descargas-carpeta" class="mono">-</p>
+        </div>
+        <span class="set-actions">
+          <button id="descargas-cambiar" class="btn-sec" type="button">Cambiar carpeta</button>
+          <button id="descargas-normal" class="btn-sec" type="button">Usar la carpeta normal</button>
+        </span>
+      </div>
+      <label class="set">
+        <span class="set-text">
+          <span class="set-name">Preguntar dónde guardar cada archivo</span>
+          <span>Si lo apaga, los archivos se guardan solos en la carpeta de descargas.</span>
+        </span>
+        <input id="descargas-preguntar" class="switch" type="checkbox" role="switch">
+      </label>
+    </div>
+  </section>
+
+  <section id="privacidad" class="pane" aria-labelledby="t-privacidad">
+    <header class="band">
+      <h2 id="t-privacidad">Privacidad y escudo</h2>
+      <p>Usted decide qué sale de este equipo. Lo opcional empieza apagado; solo la actualización automática viene encendida, porque trae las correcciones de seguridad.</p>
+    </header>
+    <p id="sin-consentimiento" class="hint-box" hidden>Todavía no respondió la pantalla de bienvenida. Lo que elija aquí queda como su respuesta.</p>
+    <div class="group">
+      <header class="group-head">
+        <h3>Lo que sale de este equipo</h3>
+        <p>Además del tráfico propio del motor de páginas de Microsoft y de la descarga de las listas públicas de anuncios y sitios peligrosos, solo sale esto, y solo con la opción activada.</p>
+        <p><a href="ayuda.html#sale-del-equipo">Ver el detalle de lo que sale de este equipo</a></p>
+      </header>
+      <label class="set">
+        <span class="set-text">
+          <span class="set-name">Actualización automática <span class="set-tag">Recomendado</span></span>
+          <span id="actualizaciones-texto">Las versiones nuevas de TECNO NAV se instalan solas cuando usted lo cierra, con sus correcciones de seguridad. Para buscarlas, una vez al día se consulta GitHub, el sitio donde TECNOSOFTT las publica. GitHub ve la dirección IP de este equipo; no se envía nada suyo. Si la apaga, TECNO NAV se queda en la versión que tiene hasta que usted instale la siguiente a mano; en Ayuda se explica cómo.</span>
+          <span id="actualizaciones-portatil" hidden>Esta copia de TECNO NAV es portátil y no se actualiza sola. La opción vale cuando instale TECNO NAV con el instalador; en Ayuda se explica cómo.</span>
+        </span>
+        <input id="actualizaciones" class="switch" type="checkbox" role="switch">
+      </label>
+      <label class="set">
+        <span class="set-text">
+          <span class="set-name">Protección adicional de Microsoft (SmartScreen)</span>
+          <span>Si la activa, Microsoft recibe la dirección de las páginas que usted abre para compararlas con su lista de sitios fraudulentos y de descargas dañinas. Protege de más sitios peligrosos que el escudo solo, a cambio de compartir esas direcciones con Microsoft.</span>
+        </span>
+        <input id="smartscreen" class="switch" type="checkbox" role="switch">
+      </label>
+    </div>
+    <div class="group">
+      <header class="group-head">
+        <h3>Sitios con el bloqueo de anuncios en pausa</h3>
+        <p>Los pausó usted con el botón del escudo. Al quitar uno se vuelven a bloquear sus anuncios. Los sitios peligrosos se siguen deteniendo aunque el sitio esté en pausa.</p>
+      </header>
+      <ul id="sitios" class="rows"></ul>
+    </div>
+    <div class="group">
+      <header class="group-head">
+        <h3>Permisos de sitios</h3>
+        <p>Qué puede hacer cada sitio al que ya le respondió algo. Abra un sitio para ver todos sus permisos y cambiar cada uno: con «Preguntar», el sitio le pide permiso cuando lo necesita.</p>
+      </header>
+      <ul id="permisos" class="rows"></ul>
+    </div>
+    <div class="group">
+      <header class="group-head">
+        <h3>Datos de navegación</h3>
+        <p>Historial, archivos guardados para cargar más rápido (caché) y cookies. Es lo primero que se prueba cuando una página no carga bien.</p>
+      </header>
+      <div class="set">
+        <div class="set-text">
+          <p class="set-name">Borrar datos de navegación</p>
+          <p>Elija qué borrar y de cuándo. Atajo: Ctrl+Shift+Supr.</p>
+        </div>
+        <a id="borrar-datos" class="btn-sec" href="historial.html#borrar">Borrar datos de navegación</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="rendimiento" class="pane" aria-labelledby="t-rendimiento">
+    <header class="band">
+      <h2 id="t-rendimiento">Rendimiento</h2>
+      <p>TECNO NAV pone a dormir las pestañas que usted no mira para que el equipo ande liviano. La pestaña que tiene a la vista y las que suenan nunca se tocan.</p>
+    </header>
+    <div class="group">
+      <div class="set">
+        <div class="set-text">
+          <label class="set-name" for="mem-suspender">Dormir una pestaña que no mira después de</label>
+          <p>Queda como estaba y despierta al instante.</p>
+        </div>
+        <select id="mem-suspender" class="field"></select>
+      </div>
+      <div class="set">
+        <div class="set-text">
+          <label class="set-name" for="mem-descartar">Cerrar por dentro una pestaña dormida después de</label>
+          <p>Sigue en su lugar; al volver, la página se carga de nuevo.</p>
+        </div>
+        <select id="mem-descartar" class="field"></select>
+      </div>
+      <div class="set">
+        <div class="set-text">
+          <label class="set-name" for="mem-pestanas">Pestañas que se mantienen cargadas, como máximo</label>
+          <p>Si al equipo le falta memoria, los plazos se acortan solos.</p>
+        </div>
+        <select id="mem-pestanas" class="field"></select>
+      </div>
+    </div>
+  </section>
+
+  <section id="perfiles" class="pane" aria-labelledby="t-perfiles">
+    <header class="band">
+      <h2 id="t-perfiles">Perfiles</h2>
+      <p>Cada perfil es un TECNO NAV aparte, en su propia ventana, con sus cuentas, sus contraseñas, su historial y sus marcadores. Por ejemplo: Trabajo y Personal.</p>
+    </header>
+    <div class="group">
+      <header class="group-head">
+        <h3>Sus perfiles</h3>
+        <p>Al borrar un perfil se cierra su ventana y sus datos se borran del equipo la próxima vez que abra TECNO NAV.</p>
+      </header>
+      <ul id="lista-contextos" class="rows"></ul>
+      <div class="set">
+        <div class="set-text">
+          <label class="set-name" for="nuevo-contexto">Perfil nuevo</label>
+        </div>
+        <span class="set-form">
+          <input id="nuevo-contexto" class="field" type="text" maxlength="40" autocomplete="off" placeholder="Trabajo">
+          <button id="crear-contexto" class="btn-sec" type="button">Crear</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="desarrollo" class="pane" aria-labelledby="t-desarrollo">
+    <header class="band">
+      <h2 id="t-desarrollo">Desarrollo</h2>
+      <p>Opciones del motor para probar sitios en desarrollo: las mismas de chrome://flags, pero a la vista. Todas empiezan apagadas y se aplican al reiniciar TECNO NAV.</p>
+    </header>
+    <div id="dev-reinicio" class="dev-restart" hidden>
+      <p id="dev-reinicio-texto">Hay cambios que se aplican al reiniciar TECNO NAV. Sus pestañas se vuelven a abrir.</p>
+      <button id="dev-reiniciar" class="btn-primary" type="button">Reiniciar ahora</button>
+    </div>
+    <p id="dev-pedida" class="hint-box" role="status" hidden></p>
+    <div class="group dev-flag" data-bandera="unsafely-treat-insecure-origin-as-secure">
+      <header class="group-head">
+        <h3>Sitios http de su red tratados como seguros</h3>
+        <p>Un sitio sin cifrar (http) no puede usar la cámara, el micrófono, las notificaciones ni el portapapeles. Los sitios de esta lista sí, como si fueran https: una central telefónica, un equipo de la red o un servidor de pruebas. Solo se aceptan direcciones de su red.</p>
+        <p class="flag-name">unsafely-treat-insecure-origin-as-secure</p>
+      </header>
+      <ul id="dev-sugeridos" class="rows" aria-label="Sitios http de su red abiertos ahora"></ul>
+      <ul id="dev-sitios" class="rows" aria-label="Sitios tratados como seguros"></ul>
+      <div class="set">
+        <div class="set-text">
+          <label class="set-name" for="dev-nuevo">Agregar un sitio</label>
+          <p>La dirección con su puerto, si tiene uno.</p>
+        </div>
+        <span class="set-form">
+          <input id="dev-nuevo" class="field" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="http://192.168.1.20:8080">
+          <button id="dev-agregar" class="btn-sec" type="button">Agregar</button>
+        </span>
+      </div>
+    </div>
+    <div class="group">
+      <label class="set dev-flag" data-bandera="allow-insecure-localhost">
+        <span class="set-text">
+          <span class="set-name">Aceptar certificados no válidos en localhost</span>
+          <span>Para probar con https en este equipo con un certificado propio, sin el aviso de sitio no seguro. Solo afecta a localhost; los demás sitios se revisan igual que siempre.</span>
+          <span class="flag-name">allow-insecure-localhost</span>
+        </span>
+        <input id="dev-localhost" class="switch" type="checkbox" role="switch">
+      </label>
+      <label class="set dev-flag" data-bandera="enable-experimental-web-platform-features">
+        <span class="set-text">
+          <span class="set-name">Funciones web experimentales</span>
+          <span>Activa funciones de la web que Chromium todavía está probando. Algunas páginas pueden comportarse distinto.</span>
+          <span class="flag-name">enable-experimental-web-platform-features</span>
+        </span>
+        <input id="dev-experimentales" class="switch" type="checkbox" role="switch">
+      </label>
+      <label class="set dev-flag" data-bandera="use-fake-device-for-media-stream">
+        <span class="set-text">
+          <span class="set-name">Cámara y micrófono de prueba</span>
+          <span>Las páginas reciben una imagen y un tono de prueba en vez de su cámara y su micrófono. Apáguelo antes de una videollamada.</span>
+          <span class="flag-name">use-fake-device-for-media-stream</span>
+        </span>
+        <input id="dev-camara" class="switch" type="checkbox" role="switch">
+      </label>
+    </div>
+    <div class="group">
+      <header class="group-head">
+        <h3>Lo que no se ofrece</h3>
+        <p>Por seguridad, TECNO NAV no apaga la seguridad entre sitios, no ignora los certificados de todos los sitios, no abre la depuración remota por un puerto ni deja que un archivo local lea otros archivos. Para eso, use un servidor local o las herramientas de desarrollo (F12).</p>
+      </header>
+    </div>
+  </section>
+
+  <section id="acerca" class="pane" aria-labelledby="t-acerca">
+    <header class="band">
+      <h2 id="t-acerca">Acerca de</h2>
+      <p>Un desarrollo de <a href="https://tecnosoftt.com">TECNOSOFTT</a>, Baranoa, Atlántico.</p>
+    </header>
+    <div class="group">
+      <div class="set">
+        <p class="set-name">Versión</p>
+        <p id="version" class="set-value mono">-</p>
+      </div>
+      <div class="set">
+        <p class="set-name">Motor de páginas</p>
+        <p id="motor" class="set-value mono">WebView2 de Microsoft</p>
+      </div>
+      <div class="set">
+        <div class="set-text">
+          <p class="set-name">Ayuda y atajos</p>
+          <p>Lo básico, todos los atajos del teclado y qué hacer si una página se ve rota.</p>
+        </div>
+        <a class="btn-sec" href="ayuda.html">Abrir la ayuda</a>
+      </div>
+      <div class="set">
+        <div class="set-text">
+          <p class="set-name">Soporte</p>
+          <p>tecnosoftt.com · WhatsApp 301 221 9782</p>
+        </div>
+      </div>
+      <div class="set">
+        <div class="set-text">
+          <p class="set-name">Licencias de terceros</p>
+          <p>TECNO NAV se apoya en software de otros: el motor de bloqueo de Brave (crate adblock, MPL-2.0), SQLite, argon2 y otras bibliotecas de Rust con licencias MIT o Apache-2.0, las fuentes IBM Plex (SIL OFL) y el motor WebView2 de Microsoft. El listado completo con sus textos queda pendiente para la versión pública.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="ajustes.js"></script>
+</body>
+</html>

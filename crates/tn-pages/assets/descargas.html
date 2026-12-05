@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Descargas</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="app">
+
+<aside class="nav">
+  <p class="nav-brand">
+    <span class="nav-logo"><img src="simbolo-color.png" alt="" width="30" height="24"></span>
+    <span>TECNO NAV</span>
+  </p>
+  <nav class="nav-list" aria-label="Administración">
+    <p class="eyebrow nav-group">Sus datos</p>
+    <a class="nav-item" href="marcadores.html" title="Marcadores (Ctrl+Shift+O)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>Marcadores</span></a>
+    <a class="nav-item" href="historial.html" title="Historial (Ctrl+H)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Historial</span></a>
+    <a class="nav-item" href="descargas.html" aria-current="page" title="Descargas (Ctrl+J)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Descargas</span></a>
+    <a class="nav-item" href="contrasenas.html" title="Contraseñas (Ctrl+Shift+L)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></svg><span>Contraseñas</span></a>
+    <p class="eyebrow nav-group">Navegador</p>
+    <a class="nav-item" href="importar.html" title="Importar desde otro navegador"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg><span>Importar</span></a>
+    <a class="nav-item" href="ajustes.html" title="Ajustes (Ctrl+,)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Ajustes</span></a>
+    <a class="nav-item" href="ayuda.html" title="Ayuda y atajos (F1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Ayuda y atajos</span></a>
+  </nav>
+  <p class="nav-foot">Todo se guarda en este equipo.</p>
+</aside>
+
+<main class="work rise">
+  <header class="page-head">
+    <div class="page-title">
+      <p class="eyebrow">TECNO NAV · Sus datos</p>
+      <h1>Descargas</h1>
+    </div>
+    <div class="page-tools">
+      <div class="search-box">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label class="sr" for="buscar">Buscar en las descargas</label>
+        <input id="buscar" type="search" placeholder="Buscar por nombre o sitio" autocomplete="off" maxlength="200">
+      </div>
+      <button id="abrir-carpeta" class="btn-sec" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Abrir la carpeta de descargas</button>
+      <button id="abrir-vaciar" class="btn-sec" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Borrar la lista</button>
+    </div>
+  </header>
+
+  <p id="mensaje" class="status toast" role="status" aria-live="polite"></p>
+
+  <section id="vaciar" class="confirm" hidden aria-labelledby="vaciar-titulo">
+    <h2 id="vaciar-titulo">¿Borrar la lista de descargas?</h2>
+    <p class="fine">Los archivos se quedan en su carpeta.</p>
+    <p class="actions">
+      <button id="confirmar-vaciar" class="btn-danger" type="button">Borrar la lista</button>
+      <button id="cancelar-vaciar" class="btn-sec" type="button">Cancelar</button>
+    </p>
+  </section>
+
+  <div id="lista" class="days"></div>
+  <p class="actions more"><button id="ver-mas" class="btn-sec" type="button" hidden>Ver más</button></p>
+</main>
+
+<script src="descargas.js"></script>
+</body>
+</html>

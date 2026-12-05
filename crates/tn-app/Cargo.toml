@@ -1,0 +1,43 @@
+[package]
+name = "tn-app"
+description = "Binario tecnonav.exe: arranque, bucle de mensajes y cableado."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "tecnonav"
+path = "src/main.rs"
+
+[dependencies]
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tn-import = { path = "../tn-import" }
+tn-pages = { path = "../tn-pages" }
+tn-profiles = { path = "../tn-profiles" }
+tn-push = { path = "../tn-push" }
+tn-shell = { path = "../tn-shell" }
+tn-shield = { path = "../tn-shield" }
+tn-store = { path = "../tn-store" }
+tn-tabs = { path = "../tn-tabs" }
+tn-vault = { path = "../tn-vault" }
+tn-webview = { path = "../tn-webview" }
+# Actualización automática (update.rs): las mismas versiones que ya usan tn-shield y tn-push.
+ureq.workspace = true
+zeroize.workspace = true
+
+[features]
+# Gestor de contraseñas (Etapa 8). Encendido por omisión desde la 1.8.0, tras la revisión G11
+# (segunda pasada APTO y sus medias corregidas). Todo el código se compila siempre y solo
+# `vault_flow::vault_enabled()` decide si el gestor está a la vista. Para un ejecutable sin gestor:
+# `cargo build -p tn-app --release --no-default-features`.
+default = ["boveda"]
+boveda = []
+
+[lints]
+workspace = true

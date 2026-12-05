@@ -1,0 +1,27 @@
+# Compilación
+/target/
+
+# Configuración local de Cargo (ruta de compilación propia de cada equipo).
+# Plantilla: .cargo/config.toml.example
+/.cargo/config.toml
+
+# Secretos y llaves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Datos y registros locales
+/logs/
+*.log
+
+# Herramientas
+.claude/settings.local.json
+.taste-skill/
+
+# Servicios de prueba (Cloudflare Workers)
+.wrangler/
+.dev.vars
+docs/ux/capturas/
